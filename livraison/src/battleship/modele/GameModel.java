@@ -1,49 +1,60 @@
 package battleship.modele;
+import java.util.Scanner;
 
 public class GameModel {
-    private Board board;
-    private List<Ship> ships;
     private boolean gameOver;
+    private Players human;
+    private Players bot;
+    private Players currentPlayer;
 
-    public GameModel(Board board,List<Ship> ships,boolean gameOver){
-        this.board = board;
-        this.ships = ships;
-        this.gameOver = gameOver;
+    public GameModel(Players human,Players bot){
+        this.human = human;
+        this.bot = bot;
+        this.gameOver = false;
+        this.currentPlayer = human;
     }
 
     public void startGame(){
-        
-        for(int i=0; i < ships.size();i++){
-           
-            ships.get(i).setCoordinate(head,direction);
-            board.placeship(ships.get(i));
-        }
         while(isGameOver() == false){
+            Coordinate target = currentPlayer.coup();
+            boolean flag = currentPlayer.Shoot(target);
+            if(flag){
+                fireShot(target.getX(),target.getY());
+            } else {
+                System.out.println("Vous avez déjà tiré sur cette cellule !");
+            }
+            Players ennemy = switchPlayer();
+            gameOver = ennemy.allSunk();
+            ennemy.displayBoard();
+            currentPlayer.displayBoard();
+            currentPlayer = switchPlayer();
+
             
         }
+        System.out.println("le gagnant est : "+getWinner());
 
 
     }
-
-    public boolean fireShot(int x, String y){
-        return board.getCell(x,y).setShoot(true) == true;
+    public void fireShot(int x, String y){
+        currentPlayer.getEnnemyBoard().getCell(x,y).setIsShoot();
 
     }
+
 
     public boolean isGameOver(){
         return this.gameOver == true;
 
     }
 
-    public Board getBoard(){
-        return this.board;
-
+    public Players switchPlayer() {
+        if(this.currentPlayer.equals(human)){
+            return bot;
+        } else {
+            return human;
+        }
     }
 
-    public List<Ship>  getShips(){
-        return this.ships;
-
+    public Players getWinner(){
+        return currentPlayer;
     }
-
-
 }

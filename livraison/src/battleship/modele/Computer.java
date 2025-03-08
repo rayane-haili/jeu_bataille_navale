@@ -1,11 +1,13 @@
 package battleship.modele;
-
 import java.util.HashSet;
+import java.util.Set;
 
 public class Computer extends Players {
     //private HashSet<Coordinate> choice;
+    Set<Coordinate> alreadyShoot;
     public Computer(String name, Board myBoard, Board enemyBoard){
         super(name,myBoard,enemyBoard);
+        this.alreadyShoot = new HashSet<>();
         
     }
 
@@ -16,7 +18,26 @@ public class Computer extends Players {
             ships.get(2).setCoordinate(new Coordinate(6,"B"),new Coordinate(6,"C"));
             ships.get(3).setCoordinate(new Coordinate(6,"g"),new Coordinate(7,"G"));
             ships.get(4).setCoordinate(new Coordinate(1,"B"),new Coordinate(1,"C"));
+    }
+    @Override
+    public Coordinate coup(){
+        Random rand = new Random();
+        int ligne = rand.nextInt(10);
+        int c = rand.nextInt(10);
+        String colonne = String.valueOf((char) ('A' + c));
+        Coordinate target = new Coordinate(ligne,colonne);
+        while(alreadyShoot.contains(target)){
+            ligne = rand.nextInt(10);
+            c = rand.nextInt(10);
+            colonne = String.valueOf((char) ('A' + c));
+            target.setX(ligne);
+            target.setY(colonne);
         }
+        alreadyShoot.add(target);
+        return target;
+
+
+
     }
     
 }

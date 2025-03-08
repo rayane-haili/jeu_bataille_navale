@@ -39,7 +39,6 @@ public abstract class Players {
         }
         return true;
     }
-
     public boolean Shoot(Coordinate targetCoord){
         Cell target = this.getEnnemyBoard().getCell(targetCoord);
         if(!target.getIsShoot()){
@@ -54,5 +53,6 @@ public abstract class Players {
     }
     
     abstract void placeShip();
+    abstract Coordinate coup();
 
 }

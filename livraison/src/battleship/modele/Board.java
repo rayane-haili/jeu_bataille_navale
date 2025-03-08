@@ -1,5 +1,5 @@
 package battleship.modele;
-
+import java.util.Random;
 import java.util.List;
 
 public class Board {

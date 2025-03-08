@@ -45,4 +45,27 @@ public class Human extends Players {
             this.myBoard.placeShip(ships.get(i));
         }
     }
+    @Override
+    public Coordinate coup() {
+        int x; 
+        String y;
+        while (true) {
+            System.out.println("Coordonnée de frappe mon commandant : Quelle ligne?");
+            try {
+                x = Integer.parseInt(scanner.next()); 
+            } catch (NumberFormatException e) {
+                System.out.println("Entrée invalide pour la ligne, veuillez entrer un nombre.");
+                continue;
+            }
+
+            System.out.println("Coordonnée de frappe mon commandant : Quelle colonne?");
+            y = scanner.next().toUpperCase();
+            if (x >= 0 && x < 10 && y.length() == 1 && y.charAt(0) >= 'A' && y.charAt(0) <= 'J') {
+                break;
+            } else {
+                System.out.println("Coordonnée invalide, entrez à nouveau.");
+            }
+        }
+        return new Coordinate(x,y);
+    }
 }
