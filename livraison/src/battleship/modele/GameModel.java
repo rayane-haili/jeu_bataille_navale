@@ -25,8 +25,8 @@ public class GameModel {
             }
             Players ennemy = switchPlayer();
             gameOver = ennemy.allSunk();
-            ennemy.displayBoard();
-            currentPlayer.displayBoard();
+            ennemy.getMyBoard().displayBoard();
+            currentPlayer.getMyBoard().displayBoard();
             currentPlayer = switchPlayer();
 
             
@@ -36,7 +36,7 @@ public class GameModel {
 
     }
     public void fireShot(int x, String y){
-        currentPlayer.getEnnemyBoard().getCell(x,y).setIsShoot();
+        currentPlayer.getEnnemyBoard().getCell(new Coordinate(x,y)).setIsShoot();
 
     }
 

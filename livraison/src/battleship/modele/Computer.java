@@ -1,6 +1,7 @@
 package battleship.modele;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.Random;
 
 public class Computer extends Players {
     //private HashSet<Coordinate> choice;
@@ -13,11 +14,11 @@ public class Computer extends Players {
 
     @Override
     public void placeShip(){
-            ships.get(0).setCoordinate(new Coordinate(1,"F"),new Coordinate(2,"F"));
-            ships.get(1).setCoordinate(new Coordinate(4,"H"),new Coordinate(4,"I"));
-            ships.get(2).setCoordinate(new Coordinate(6,"B"),new Coordinate(6,"C"));
-            ships.get(3).setCoordinate(new Coordinate(6,"g"),new Coordinate(7,"G"));
-            ships.get(4).setCoordinate(new Coordinate(1,"B"),new Coordinate(1,"C"));
+            ships.get(0).setCoordinates(new Coordinate(1,"F"),new Coordinate(2,"F"));
+            ships.get(1).setCoordinates(new Coordinate(4,"H"),new Coordinate(4,"I"));
+            ships.get(2).setCoordinates(new Coordinate(6,"B"),new Coordinate(6,"C"));
+            ships.get(3).setCoordinates(new Coordinate(6,"g"),new Coordinate(7,"G"));
+            ships.get(4).setCoordinates(new Coordinate(1,"B"),new Coordinate(1,"C"));
     }
     @Override
     public Coordinate coup(){

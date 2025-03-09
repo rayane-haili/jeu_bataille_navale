@@ -1,4 +1,4 @@
-
+package battleship.modele;
 
 public class Cell{
     private boolean isOccuped;
@@ -30,7 +30,7 @@ public class Cell{
         this.hasShip = ship;
     }
 
-    public bool setIsShoot(){
+    public boolean setIsShoot(){
         if(this.isShoot == false){
             return true;        
         }

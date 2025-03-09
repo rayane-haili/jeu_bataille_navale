@@ -1,6 +1,7 @@
 package battleship.modele;
 import java.util.Scanner;
 import java.util.HashSet;
+import java.util.List;
 
 public class Human extends Players {
 
@@ -12,21 +13,24 @@ public class Human extends Players {
     public void placeShip(){
         Scanner scanner = new Scanner(System.in);
         HashSet<Coordinate> set = new HashSet<>();
-        for(int i=0; i< this.getMyBoard().size();i++){
+        for(int i=0; i< 10;i++){
             boolean flag = false;
             while(!flag){
                 System.out.println("Entrer la ligne de la tete du navire");
                 int x1 = Integer.parseInt(scanner.next());
                 System.out.println("Entrer la colonne de la tete du navire");
                 String y1 = scanner.next();
-                System.out.println("Entrer la ligne de la direction du navire");
+                System.out.println("Entrer la ligne de la deuxieme case");
                 int x2 = Integer.parseInt(scanner.next());
-                System.out.println("Entrer la colonne de la direction du navire");
+                System.out.println("Entrer la colonne de la deuxieme case");
                 String y2 = scanner.next();
                 Coordinate head = new Coordinate(x1,y1);
                 Coordinate direction = new Coordinate(x2,y2);
-                flag = ships.get(i).setCoordinate(head,direction);
-                List<Coordinate> coord = ships.get(i).getCoordinate();
+                flag = ships.get(i).setCoordinates(head,direction);
+                List<Coordinate> coord = ships.get(i).getCoordinates();
+                if(!flag){
+                    System.out.println("Les coordonnées entrées sont incorrectes");
+                }
                 if(flag) {
                     for(int j = 0; j< coord.size();j++){
                         if(set.contains(coord.get(j))){
@@ -49,6 +53,7 @@ public class Human extends Players {
     public Coordinate coup() {
         int x; 
         String y;
+        Scanner scanner = new Scanner(System.in);
         while (true) {
             System.out.println("Coordonnée de frappe mon commandant : Quelle ligne?");
             try {
