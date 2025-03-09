@@ -19,10 +19,17 @@ public class Computer extends Players {
             ships.get(2).setCoordinates(new Coordinate(6,"B"),new Coordinate(6,"C"));
             ships.get(3).setCoordinates(new Coordinate(6,"G"),new Coordinate(7,"G"));
             ships.get(4).setCoordinates(new Coordinate(1,"B"),new Coordinate(1,"C"));
-            for(int i=0; i<5; i++){
-                this.myBoard.placeShip(ships.get(i));
-            }
+            for (int i = 0; i < 5; i++) {
+    this.myBoard.placeShip(ships.get(i));
+    System.out.println("Navire " + i + " placé sur " + ships.get(i).getCoordinates());
+}
+
+    // Verification locupation des cells
+System.out.println("Cell (1, F) occupée ? " + myBoard.getCell(new Coordinate(1, "F")).getIsOccuped());
+System.out.println("Cell (4, H) occupée ? " + myBoard.getCell(new Coordinate(4, "H")).getIsOccuped());
     }
+
+    
     @Override
     public Coordinate coup(){
         Random rand = new Random();

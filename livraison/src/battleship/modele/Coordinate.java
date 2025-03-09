@@ -55,5 +55,12 @@ public class Coordinate {
     @Override
     public boolean 
 */
+
+
+@Override
+public String toString() {
+    return "(" + x + ", " + y + ")";
+}
+
     
 }

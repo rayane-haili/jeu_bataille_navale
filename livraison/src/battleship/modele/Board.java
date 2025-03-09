@@ -21,6 +21,8 @@ public class Board{
             Coordinate coord = listeDeCoordonnee.get(i);
             this.getCell(coord).setIsOccuped(true);
             this.getCell(coord).setHasShip(nav);
+
+             System.out.println("Bateau placer sur " + coord + " ? " + this.getCell(coord).getIsOccuped());
         }
 
     }
