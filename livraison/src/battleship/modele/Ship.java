@@ -31,15 +31,17 @@ public class Ship{
         String headCol = head.getY();
         int dirRow = dir.getX();
         String dirCol = dir.getY();
-        if(headCol.length() != 1 || dirCol.length() != 1){
+        if(headCol.length() != 3 || dirCol.length() != 3){
+            System.out.println("1ere"+headCol.length()+""+dirCol.length());
             return false ;
         }
 
-        char headColChar = headCol.charAt(0);
-        char dirColChar = dirCol.charAt(0);
+        char headColChar = headCol.charAt(1);
+        char dirColChar = dirCol.charAt(1);
         int rowDiff = Math.abs( dirRow - headRow );
         int colDiff = Math.abs(headColChar - dirColChar);
         if((rowDiff > 1 || colDiff > 1 )|| (rowDiff == 1 && colDiff==1 )){
+            System.out.println("2ere");
             return false ;
         }
 
@@ -51,6 +53,7 @@ public class Ship{
         int lastRow = headRow + (length - 1)* rowStep;
         char lastCol = (char ) (headColChar + (length -1 ) * colStep);
         if(lastRow < 1 || lastRow > maxRow || lastCol < 'A' || lastCol > maxCol ){
+            System.out.println("3ere");
             return false ;
         }
         for(int i = 0 ; i < length; i++){
@@ -64,7 +67,6 @@ public class Ship{
     public  List<Coordinate> getCoordinates(){
         return this.coordinates;
     }
-
     public int getLength(){
         return this.length;
     }

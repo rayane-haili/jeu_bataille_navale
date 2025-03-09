@@ -30,12 +30,9 @@ public class Cell{
         this.hasShip = ship;
     }
 
-    public boolean setIsShoot(){
-        if(this.isShoot == false){
-            return true;        
-        }
-        return false;
-    }
+   public void setIsShoot(boolean shoot) {
+          this.isShoot = shoot;       
+   }
 
     public void ClearCell(){
         this.isOccuped = false;

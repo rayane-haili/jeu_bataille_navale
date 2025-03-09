@@ -20,14 +20,15 @@ public class Board{
         for(int i=0; i<listeDeCoordonnee.size(); i++){
             Coordinate coord = listeDeCoordonnee.get(i);
             this.getCell(coord).setIsOccuped(true);
+            this.getCell(coord).setHasShip(nav);
         }
 
     }
 
     public Cell getCell(Coordinate coord){
-        int n = coord.getX();
+        int n = coord.getX() -1;
         String c = coord.getY();
-        int j= Integer.parseInt(c) - 65;
+        int j = c.charAt(0) - 'A';
         return grid[n][j];
     }
 
@@ -44,12 +45,13 @@ public class Board{
                         chaineLigne= chaineLigne + "!";
                     }
                 }else{
-                    chaineLigne= chaineLigne + " ";
+                    chaineLigne= chaineLigne + ".";
                 }
             }
             chaineLigne= chaineLigne + "\n";
             chainePrincipale= chainePrincipale + chaineLigne;
         }
         chainePrincipale = chainePrincipale + "\n";
+        System.out.println(chainePrincipale);
     }
 }

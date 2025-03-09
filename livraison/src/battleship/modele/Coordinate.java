@@ -1,6 +1,5 @@
 package battleship.modele;
 import java.util.Objects;
-
 public class Coordinate {
 
     private int x ;

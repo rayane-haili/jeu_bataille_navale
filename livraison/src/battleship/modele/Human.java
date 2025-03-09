@@ -13,25 +13,27 @@ public class Human extends Players {
     public void placeShip(){
         Scanner scanner = new Scanner(System.in);
         HashSet<Coordinate> set = new HashSet<>();
-        for(int i=0; i< 10;i++){
+        for(int i=0; i<2;i++){
             boolean flag = false;
             while(!flag){
                 System.out.println("Entrer la ligne de la tete du navire");
                 int x1 = Integer.parseInt(scanner.next());
                 System.out.println("Entrer la colonne de la tete du navire");
                 String y1 = scanner.next();
-                System.out.println("Entrer la ligne de la deuxieme case");
+                System.out.println("Entrer la ligne de la direction du navire");
                 int x2 = Integer.parseInt(scanner.next());
-                System.out.println("Entrer la colonne de la deuxieme case");
+                System.out.println("Entrer la colonne de la direction du navire");
                 String y2 = scanner.next();
                 Coordinate head = new Coordinate(x1,y1);
                 Coordinate direction = new Coordinate(x2,y2);
                 flag = ships.get(i).setCoordinates(head,direction);
+                System.out.println(flag);
                 List<Coordinate> coord = ships.get(i).getCoordinates();
-                if(!flag){
+               /* if(!flag){
                     System.out.println("Les coordonnées entrées sont incorrectes");
-                }
+                }*/
                 if(flag) {
+                    
                     for(int j = 0; j< coord.size();j++){
                         if(set.contains(coord.get(j))){
                             flag = false;
@@ -45,7 +47,7 @@ public class Human extends Players {
                     }
 
                 }
-            }
+            } 
             this.myBoard.placeShip(ships.get(i));
         }
     }
@@ -65,7 +67,7 @@ public class Human extends Players {
 
             System.out.println("Coordonnée de frappe mon commandant : Quelle colonne?");
             y = scanner.next().toUpperCase();
-            if (x >= 0 && x < 10 && y.length() == 1 && y.charAt(0) >= 'A' && y.charAt(0) <= 'J') {
+            if (x > 0 && x <= 10 && y.length() == 1 && y.charAt(0) >= 'A' && y.charAt(0) <= 'J') {
                 break;
             } else {
                 System.out.println("Coordonnée invalide, entrez à nouveau.");

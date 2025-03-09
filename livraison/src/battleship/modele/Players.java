@@ -15,8 +15,8 @@ public abstract class Players {
         this.enemyBoard = enemyBoard;
         this.name = name;
         this.ships = new ArrayList<>();
-        ships.add(new Ship(2));
-        ships.add(new Ship(2));
+        ships.add(new Ship(10));
+        ships.add(new Ship(10));
         ships.add(new Ship(3));
         ships.add(new Ship(3));
         ships.add(new Ship(4));
@@ -46,7 +46,7 @@ public abstract class Players {
                 Ship nav = target.getHasShip();
                 nav.setLength();
             }
-            target.setIsShoot();
+            target.setIsShoot(true);
             return true;
         }
         return false;
