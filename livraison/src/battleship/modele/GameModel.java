@@ -28,8 +28,9 @@ public class GameModel {
             gameOver = ennemy.allSunk();
             if(gameOver){
                 winner = currentPlayer.toString();
+                //ennemy.getMyBoard().displayBoard();
             }
-           // ennemy.getMyBoard().displayBoard();
+           // 
             currentPlayer.getMyBoard().displayBoard();
             currentPlayer = switchPlayer();
 

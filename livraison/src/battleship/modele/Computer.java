@@ -22,7 +22,7 @@ public class Computer extends Players {
             choice1.add(new Coordinate(4,"F"));
             choice1.add(new Coordinate(6,"J"));
             choice1.add(new Coordinate(7,"J"));
-            choice1.add(new Coordinate(8,"C"));
+            choice1.add(new Coordinate(8,"B"));
             choice1.add(new Coordinate(8,"D"));
             choice1.add(new Coordinate(10,"E"));
             choice1.add(new Coordinate(9,"E"));
@@ -64,7 +64,7 @@ public class Computer extends Players {
             choice4.add(new Coordinate(8,"A"));
             /**choix5-------------------------------------*/
             List<Coordinate> choice5 = new ArrayList<>();
-            choice5.add(new Coordinate(2,"B"));
+            choice5.add(new Coordinate(1,"B"));
             choice5.add(new Coordinate(3,"B"));
             choice5.add(new Coordinate(6,"A"));
             choice5.add(new Coordinate(6,"B"));
