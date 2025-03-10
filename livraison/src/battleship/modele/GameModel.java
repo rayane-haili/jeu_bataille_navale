@@ -15,6 +15,7 @@ public class GameModel {
     }
 
     public void startGame(){
+        String winner = "";
         while(isGameOver() == false){
             Coordinate target = currentPlayer.coup();
             boolean flag = currentPlayer.Shoot(target);
@@ -25,6 +26,9 @@ public class GameModel {
             }
             Players ennemy = switchPlayer();
             gameOver = ennemy.allSunk();
+            if(gameOver){
+                winner = currentPlayer.toString();
+            }
            // ennemy.getMyBoard().displayBoard();
             currentPlayer.getMyBoard().displayBoard();
             currentPlayer = switchPlayer();
@@ -32,7 +36,7 @@ public class GameModel {
             
         }
         
-        System.out.println("le gagnant est : "+getWinner());
+        System.out.println("le gagnant est : "+winner);
 
 
     }

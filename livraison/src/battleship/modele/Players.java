@@ -51,6 +51,11 @@ public abstract class Players {
         }
         return false;
     }
+
+    @Override
+    public String toString(){
+        return this.name;
+    }
     
     abstract void placeShip();
     abstract Coordinate coup();

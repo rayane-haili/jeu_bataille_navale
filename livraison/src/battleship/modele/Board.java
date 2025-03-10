@@ -42,12 +42,12 @@ public class Board{
                 Cell cible=grid[i][j];
                 if(cible.getIsShoot()){
                     if(cible.getIsOccuped()){
-                        chaineLigne= chaineLigne + "X";
+                        chaineLigne= chaineLigne + " X ";
                     }else{
-                        chaineLigne= chaineLigne + "!";
+                        chaineLigne= chaineLigne + " ! ";
                     }
                 }else{
-                    chaineLigne= chaineLigne + ".";
+                    chaineLigne= chaineLigne + "   ";
                 }
             }
             chaineLigne= chaineLigne + "\n";

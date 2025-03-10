@@ -1,0 +1,20 @@
+<project name="Lsystem" default="compile">
+  
+  <!-- Target pour la compilation -->
+  <target name="compile">
+      <javac srcdir="src" destdir="build">
+      </javac>
+  </target>
+  
+  <!-- Target pour l'exécution -->
+  <target name="run" description="Execution" depends="compile">
+      <java classname="battleship.modele.Launcher" fork="true">
+          <classpath>
+              <!-- Classpath pour l'exécution -->
+              <pathelement path="build"/>
+          </classpath>
+      </java>
+  </target>
+
+</project>
+
