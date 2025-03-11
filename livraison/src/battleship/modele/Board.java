@@ -35,9 +35,14 @@ public class Board{
     }
 
     public void displayBoard(){
-        String chainePrincipale="";
+        String chainePrincipale="    A  B  C  D  E  F  G  H  I  J  \n";
         for(int i=0; i<10; i++){
-            String chaineLigne="";
+            String chaineLigne= "";
+            if(i == 9){
+                chaineLigne= (i+1) + " ";
+            }else{
+                chaineLigne= (i+1) + "  ";
+            }
             for(int j=0; j<10; j++){
                 Cell cible=grid[i][j];
                 if(cible.getIsShoot()){

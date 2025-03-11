@@ -30,7 +30,8 @@ public class GameModel {
                 winner = currentPlayer.toString();
                 //ennemy.getMyBoard().displayBoard();
             }
-           // 
+            // 
+            System.out.println("le plateau du joueur : "+currentPlayer.toString());
             currentPlayer.getMyBoard().displayBoard();
             currentPlayer = switchPlayer();
 
