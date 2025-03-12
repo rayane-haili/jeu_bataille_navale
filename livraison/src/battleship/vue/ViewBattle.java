@@ -42,6 +42,7 @@ public void paintComponent(Graphics g){
         g.drawString(colon[k],(k)*CELL_SIZE+21+this.getWidth()/5,this.getHeight()/6);
         g.drawString(line[k],this.getWidth()/6,(k)*CELL_SIZE+21+this.getHeight()/5+10);
     }
+    //bot
     for(int i=0;i<10;i++){
         for(int j =0;j<10;j++){
             int x = j * CELL_SIZE ;
@@ -49,7 +50,7 @@ public void paintComponent(Graphics g){
             g.setColor(Color.LIGHT_GRAY);
             g.drawRect(x+this.getWidth()/5,y+this.getHeight()/5,CELL_SIZE,CELL_SIZE);
 
-            Cell cell = game.getBot().getEnnemyBoard().getCell(new Coordinate(i+1,String.valueOf((char)('A'+j))));
+            Cell cell = game.getBot().getMyBoard().getCell(new Coordinate(i+1,String.valueOf((char)('A'+j))));
             
             if(cell.getIsShoot()){
                 if(cell.getIsOccuped()){
@@ -81,7 +82,7 @@ public void paintComponent(Graphics g){
             g.setColor(Color.LIGHT_GRAY);
             g.drawRect(x+this.getWidth()/5,y+this.getHeight()/5,CELL_SIZE,CELL_SIZE);
 
-              Cell cell = game.getHuman().getEnnemyBoard().getCell(new Coordinate(i+1,String.valueOf((char)('A'+j))));
+              Cell cell = game.getHuman().getMyBoard().getCell(new Coordinate(i+1,String.valueOf((char)('A'+j))));
             
             if(cell.getIsShoot()){
                 if(cell.getIsOccuped()){

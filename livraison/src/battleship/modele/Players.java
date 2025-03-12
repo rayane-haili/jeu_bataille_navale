@@ -56,8 +56,16 @@ public abstract class Players {
     public String toString(){
         return this.name;
     }
+
+
+
+
+    public List<Ship> getShip(){
+        return this.ships;
+    }
+
     
-    abstract void placeShip();
-    abstract Coordinate coup();
+    public abstract boolean placeShip(int x1,String y1, int x2, String y2,int indice); 
+    public abstract Coordinate coup();
 
 }

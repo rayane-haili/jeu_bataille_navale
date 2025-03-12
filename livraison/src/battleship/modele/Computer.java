@@ -84,7 +84,7 @@ public class Computer extends Players {
     }
 
     @Override
-    public void placeShip(){
+    public boolean placeShip(int x1,String y1, int x2, String y2,int z){
         Random random = new Random();
         int indexAlea = random.nextInt(configuration.size());
         List<Coordinate> flote = configuration.get(indexAlea);
@@ -102,6 +102,7 @@ public class Computer extends Players {
         // Verification locupation des cells
         System.out.println("Cell (1, F) occupée ? " + myBoard.getCell(new Coordinate(1, "F")).getIsOccuped());
         System.out.println("Cell (4, H) occupée ? " + myBoard.getCell(new Coordinate(4, "H")).getIsOccuped());
+        return true;
     }
 
     

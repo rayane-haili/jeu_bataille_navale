@@ -24,9 +24,7 @@ public class GameModel extends AbstractModeleEcoutable{
             Coordinate target = currentPlayer.coup();
             boolean flag = currentPlayer.Shoot(target);
             fireChange();
-            if(flag){
-                fireShot(target.getX(),target.getY());
-            } else {
+            if(!flag){
                 System.out.println("Vous avez déjà tiré sur cette cellule !");
             }
             Players ennemy = switchPlayer();
@@ -50,12 +48,6 @@ public class GameModel extends AbstractModeleEcoutable{
 
 
     }
-    public void fireShot(int x, String y){
-        currentPlayer.getEnnemyBoard().getCell(new Coordinate(x,y)).setIsShoot(true);
-
-    }
-
-
     public boolean isGameOver(){
         return this.gameOver == true;
 

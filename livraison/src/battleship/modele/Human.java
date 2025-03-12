@@ -1,7 +1,8 @@
 package battleship.modele;
-import java.util.Scanner;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Scanner;
+
 
 public class Human extends Players {
 
@@ -10,46 +11,17 @@ public class Human extends Players {
     }
     
     @Override
-    public void placeShip(){
-        Scanner scanner = new Scanner(System.in);
-        HashSet<Coordinate> set = new HashSet<>();
-        for(int i=0; i<2;i++){
-            boolean flag = false;
-            while(!flag){
-                System.out.println("Entrer la ligne de la tete du navire");
-                int x1 = Integer.parseInt(scanner.next());
-                System.out.println("Entrer la colonne de la tete du navire");
-                String y1 = scanner.next();
-                System.out.println("Entrer la ligne de la direction du navire");
-                int x2 = Integer.parseInt(scanner.next());
-                System.out.println("Entrer la colonne de la direction du navire");
-                String y2 = scanner.next();
-                Coordinate head = new Coordinate(x1,y1);
-                Coordinate direction = new Coordinate(x2,y2);
-                flag = ships.get(i).setCoordinates(head,direction);
-                System.out.println(flag);
-                List<Coordinate> coord = ships.get(i).getCoordinates();
-               /* if(!flag){
-                    System.out.println("Les coordonnées entrées sont incorrectes");
-                }*/
-                if(flag) {
-                    
-                    for(int j = 0; j< coord.size();j++){
-                        if(set.contains(coord.get(j))){
-                            flag = false;
-                            break;
-                        }
-                    }
-                }
-                if(flag){
-                    for(int j = 0; j< coord.size();j++){
-                        set.add(coord.get(j));
-                    }
+    public boolean placeShip(int x1, String y1, int x2, String y2,int indice){
 
-                }
-            } 
-            this.myBoard.placeShip(ships.get(i));
+        Coordinate head = new Coordinate(x1,y1);
+        Coordinate direction = new Coordinate(x2,y2);
+        boolean flag = ships.get(indice).setCoordinates(head,direction);
+        if(flag){
+            this.myBoard.placeShip(ships.get(indice));
+            return true;
+
         }
+        return false;
     }
     @Override
     public Coordinate coup() {
