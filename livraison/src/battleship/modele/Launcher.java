@@ -1,4 +1,5 @@
 package battleship.modele;
+<<<<<<< HEAD
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +12,7 @@ public class Launcher {
         Board boardBot = new Board();
         Human human = new Human("Alpha",boardHuman,boardBot);
         Computer bot = new Computer("bétha",boardBot,boardHuman);
+<<<<<<< HEAD
         GameModel game = new GameModel(human,bot,new ArrayList<>());
         int i = 0;
         while(i < 5){
