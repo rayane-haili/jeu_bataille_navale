@@ -10,6 +10,19 @@ public class Cell{
         this.isShoot = false;
     }
 
+    @Override
+    public String toString(){
+        if(this.getIsShoot()){
+            if(this.getIsOccuped()){
+                return " X ";
+            }else{
+                return " ! ";
+            }
+        }else{
+            return "   ";
+        }
+    }
+
     public boolean getIsOccuped(){
         return this.isOccuped;
     }
