@@ -1,13 +1,17 @@
 package battleship.modele;
+import java.util.List;
 import java.util.Scanner;
+import battleship.util.AbstractModeleEcoutable;
+import battleship.util.EcouteurModele;
 
-public class GameModel {
+public class GameModel extends AbstractModeleEcoutable{
     private boolean gameOver;
     private Players human;
     private Players bot;
     private Players currentPlayer;
 
-    public GameModel(Players human,Players bot){
+    public GameModel(Players human,Players bot,List<EcouteurModele> listener){
+        super(listener);
         this.human = human;
         this.bot = bot;
         this.gameOver = false;
@@ -19,6 +23,7 @@ public class GameModel {
         while(isGameOver() == false){
             Coordinate target = currentPlayer.coup();
             boolean flag = currentPlayer.Shoot(target);
+            fireChange();
             if(flag){
                 fireShot(target.getX(),target.getY());
             } else {
@@ -28,12 +33,15 @@ public class GameModel {
             gameOver = ennemy.allSunk();
             if(gameOver){
                 winner = currentPlayer.toString();
+                fireChange();
                 //ennemy.getMyBoard().displayBoard();
             }
             // 
             System.out.println("le plateau du joueur : "+currentPlayer.toString());
             currentPlayer.getMyBoard().displayBoard();
             currentPlayer = switchPlayer();
+            fireChange();
+
 
             
         }
@@ -64,4 +72,16 @@ public class GameModel {
     public Players getWinner(){
         return currentPlayer;
     }
+
+
+    public Players getHuman(){
+        return this.human;
+    }
+
+
+    public Players getBot(){
+        return this.bot;
+    }
+
+
 }

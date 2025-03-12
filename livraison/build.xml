@@ -8,7 +8,7 @@
   
   <!-- Target pour l'exécution -->
   <target name="run" description="Execution" depends="compile">
-      <java classname="battleship.modele.Launcher" fork="true">
+      <java classname="battleship.gui.Gui" fork="true">
           <classpath>
               <!-- Classpath pour l'exécution -->
               <pathelement path="build"/>

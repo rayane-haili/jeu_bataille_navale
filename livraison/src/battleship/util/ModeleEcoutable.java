@@ -1,7 +1,9 @@
-package batlleship.util;
+package battleship.util;
 
 public interface ModeleEcoutable{
 
-public abstract ajoutEcouteur(EcouteurModele e);
-public abstract retraitEcouteur(EcouteurModele e);
+    public abstract void ajoutEcouteur(EcouteurModele e);
+    public abstract void retraitEcouteur(EcouteurModele e);
+
+}
 
