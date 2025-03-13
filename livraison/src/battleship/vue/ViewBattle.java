@@ -1,6 +1,5 @@
 
 package battleship.vue;
-import java.awt.event.*;
 import battleship.util.EcouteurModele;
 import battleship.modele.*;
 import javax.swing.JPanel;
@@ -15,20 +14,6 @@ public class ViewBattle extends JPanel implements EcouteurModele {
         this.game = game;
         game.ajoutEcouteur(this);
         setPreferredSize(new Dimension(2 * 10 * CELL_SIZE + ESPACE_ENTRE_GRILLE, 10 * CELL_SIZE));
-        addMouseListener(new MouseAdapter() {
-            @Override
-            public void mousePressed(MouseEvent e) {
-                // Calculer la cellule où la souris a été cliquée
-                int x = e.getX();
-                int y = e.getY();
-                if (x < (10 * CELL_SIZE) && y < (10 * CELL_SIZE)) {
-                    int col = x / CELL_SIZE;
-                    int row = y / CELL_SIZE;
-                    game.getHuman().Shoot(new Coordinate(row+1,String.valueOf((char) ('A' + col))));
-                }
-
-            }
-        });
     }
 
 @Override

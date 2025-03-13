@@ -6,6 +6,7 @@ import java.util.HashSet;
 public class Launcher {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        Players ennemy;
         HashSet<Coordinate> set = new HashSet<>();
         Board boardHuman = new Board();
         Board boardBot = new Board();
@@ -42,6 +43,37 @@ public class Launcher {
 
         }
         bot.placeShip(0,"",0,"",0);
-        game.startGame();
+        String winner = "";
+        Players currentPlayer = human;
+        while(game.isGameOver() == false){
+            Coordinate target = currentPlayer.coup();
+            boolean flag = currentPlayer.Shoot(target);
+            if(!flag){
+                System.out.println("Vous avez déjà tiré sur cette cellule !");
+            }
+            if(currentPlayer.equals(human)){
+               ennemy = bot;
+            } else {
+               ennemy = human;
+            }
+            
+            boolean gameOver = ennemy.allSunk();
+            if(gameOver){
+                game.setGameOver();
+                winner = currentPlayer.toString();
+                //ennemy.getMyBoard().displayBoard();
+            }
+            // 
+            System.out.println("le plateau du joueur : "+currentPlayer.toString());
+            currentPlayer.getMyBoard().displayBoard();
+            currentPlayer = ennemy;
+
+
+            
+        }
+        
+        
+        System.out.println("le gagnant est : "+winner);
     }
+   
 }

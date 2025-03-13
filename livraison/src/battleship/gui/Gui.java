@@ -10,110 +10,160 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.SwingUtilities;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+public class Gui extends JFrame {
+    private final GameModel game;
+    private int shipCount;
+    private ViewBattle vue;
+    private Coordinate target;
+    private JLabel headLine;
+    private JLabel headColumn;
+    private JLabel directLine;
+    private JLabel directColumn;
+    private JTextField line;
+    private JTextField col;
+    private JTextField line2;
+    private JTextField col2;
+    private HashSet<Coordinate> set;
+    private final int CELL_SIZE = 50;
+    private boolean isHumanTurn = false;
+    private int offsetXBot; 
+    private int offsetYBot; 
+    private int offsetXHuman; 
+    private int offsetYHuman;
 
+    public Gui(GameModel game) {
+        super("Bataille Navale");
+        this.set = new HashSet<>();
+        this.game = game;
+        this.shipCount = 0;
+        this.vue = new ViewBattle(game);
+        Container cp = this.getContentPane();
+        cp.setLayout(new BorderLayout());
+        cp.add(vue, BorderLayout.CENTER);
 
-public class Gui extends JFrame{ 
-   private final GameModel game ;
-   private int i;
-   private final ViewBattle vue ;
-   private JLabel headLine;
-   private JLabel headColumn;
-   private JLabel directLine;
-   private JLabel directColumn;
-   private JTextField line;
-   private JTextField col;
-   private JTextField line2;
-   private JTextField col2;
-   private HashSet<Coordinate> set;
-   public Gui(GameModel game){
-     super("Bataille Navalle");
-     this.set =  new HashSet<>();
-     this.game = game;
-     this.i = 0;
-     this.vue  = new ViewBattle(game);
-     Container cp = this.getContentPane();
-     cp.setLayout(new BorderLayout());
-     cp.add(vue, BorderLayout.CENTER);
-     this.headLine =  new JLabel("ligne de tête (1-10)");
-     this.line = new JTextField(10);
-     this.headColumn =  new JLabel("colonne de tête (A-J)");
-     this.col = new JTextField(10);
-     this.directLine =  new JLabel("ligne de la direction (1-10)");
-     this.line2 = new JTextField(10);
-     this.directColumn =  new JLabel("colonne de la direction (A-J)");
-     this.col2 = new JTextField(10);
-     JPanel humanCoord = new JPanel();
-     JButton valider = new JButton("Valider");
-     valider.addActionListener(e -> giveMeCoord());
-     humanCoord.add(headLine);
-     humanCoord.add(line);
-     humanCoord.add(headColumn);
-     humanCoord.add(col);
-     humanCoord.add(directLine);
-     humanCoord.add(line2);
-     humanCoord.add(directColumn);
-     humanCoord.add(col2);
-     humanCoord.add(valider);
-     cp.add(humanCoord, BorderLayout.SOUTH);
-     
+        // Initialisation des composants graphiques
+        this.headLine = new JLabel("ligne de tête (1-10)");
+        this.line = new JTextField(10);
+        this.headColumn = new JLabel("colonne de tête (A-J)");
+        this.col = new JTextField(10);
+        this.directLine = new JLabel("ligne de la direction (1-10)");
+        this.line2 = new JTextField(10);
+        this.directColumn = new JLabel("colonne de la direction (A-J)");
+        this.col2 = new JTextField(10);
 
-     this.setSize(1720,800);
-     this.setResizable(false);
-     this.setVisible(true);
-}
-public void giveMeCoord(){
-       int l = Integer.parseInt(line.getText());
-       String c = col.getText();
-       int l2 = Integer.parseInt(line2.getText());
-       String c2 = col2.getText();
-       //JOptionPane.showMessageDialog(this,i+1+"eme navire");
-       boolean flag = this.game.getHuman().placeShip(l,c,l2,c2,i);
-        JOptionPane.showMessageDialog(this,i+"eme navire");
-       List<Coordinate> coord = this.game.getHuman().getShip().get(i).getCoordinates();
-        if(flag) {
-                     for(int j = 0; j< coord.size();j++){
-                        if(set.contains(coord.get(j))){
-                            flag = false;
-                            break;
+        JPanel humanCoord = new JPanel();
+        JButton valider = new JButton("Valider");
+        valider.addActionListener(e -> giveMeCoord());
+        humanCoord.add(headLine);
+        humanCoord.add(line);
+        humanCoord.add(headColumn);
+        humanCoord.add(col);
+        humanCoord.add(directLine);
+        humanCoord.add(line2);
+        humanCoord.add(directColumn);
+        humanCoord.add(col2);
+        humanCoord.add(valider);
+        cp.add(humanCoord, BorderLayout.SOUTH);
+
+        this.setSize(1720, 800);
+        this.setResizable(false);
+        this.setVisible(true);
+
+        // Calculer les décalages des grilles J'AI FAIS CECI A CAUSE DU DECALLAGE DE LA GRILLE SIGNE ANOUAR
+        offsetXBot = vue.getWidth() / 5;
+        offsetYBot = vue.getHeight() / 5;
+        offsetXHuman = 10 * CELL_SIZE + 50 + vue.getWidth() / 5; 
+        offsetYHuman = vue.getHeight() / 5; 
+    }
+
+    public void giveMeCoord() {
+        int l = Integer.parseInt(line.getText());
+        String c = col.getText();
+        int l2 = Integer.parseInt(line2.getText());
+        String c2 = col2.getText();
+
+        boolean flag = this.game.getHuman().placeShip(l, c, l2, c2, shipCount);
+        List<Coordinate> coord = this.game.getHuman().getShip().get(shipCount).getCoordinates();
+
+        if (flag) {
+            for (Coordinate co : coord) {
+                if (set.contains(co)) {
+                    flag = false;
+                    break;
+                }
+            }
+        }
+
+        if (flag) {
+            for (Coordinate co : coord) {
+                set.add(co);
+            }
+            shipCount++;
+        } else {
+            JOptionPane.showMessageDialog(this, "Placement invalide. Réessayer.");
+            return;
+        }
+
+        line.setText("");
+        col.setText("");
+        line2.setText("");
+        col2.setText("");
+
+        if (shipCount == 5) {
+            // Tous les navires sont placés, démarrer le jeu
+            game.getBot().placeShip(0, "", 0, "", 0);
+            isHumanTurn = true;
+            addMouseListener(new MouseAdapter() {
+                @Override
+                public void mousePressed(MouseEvent e) {
+                    if (isHumanTurn) {
+                        int x = e.getX();
+                        int y = e.getY();
+
+                       
+                        if (x >= offsetXBot && x < offsetXBot + 10 * CELL_SIZE &&
+                            y >= offsetYBot && y < offsetYBot + 10 * CELL_SIZE) {
+                            int colIndex = (x - offsetXBot) / CELL_SIZE;
+                            int rowIndex = (y - offsetYBot) / CELL_SIZE-1;
+                            target = new Coordinate(rowIndex + 1, String.valueOf((char) ('A' + colIndex)));
+                            boolean hit = game.getHuman().Shoot(target);
+                            if (hit) {
+                                vue.repaint(); 
+                            }
+                            isHumanTurn = false; 
+                            botTurn(); 
                         }
                     }
+                }
+            });
         }
-        if(flag){
-                    for(int j = 0; j< coord.size();j++){
-                        set.add(coord.get(j));
-                    }
-                    this.i++;
+    }
 
-        } else {
-                return;
+    private void botTurn() {
+        if (!game.isGameOver()) {
+            target = game.getBot().coup();
+            boolean hit = game.getBot().Shoot(target);
+            vue.repaint();
+
+            if (game.getBot().allSunk()) {
+                JOptionPane.showMessageDialog(this, "Le gagnant est " + game.getBot().toString());
+                game.setGameOver();
+            } else {
+                isHumanTurn = true; 
+            }
         }
-       line.setText("");
-       col.setText("");
-       line2.setText("");
-       col2.setText("");
+    }
 
-      if (i == 5) {
-        new Thread(() -> {
-                game.getBot().placeShip(0, "", 0, "", 0);
-                SwingUtilities.invokeLater(() -> game.startGame()); // Lancer startGame() dans l'EDT
-        }).start();
-}
-
-       
-}
- 
-public static void main(String[] args) {
+    public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-        Board boardHuman = new Board();
-        Board boardBot = new Board();
-        Human human = new Human("Alpha", boardHuman, boardBot);
-        Computer bot = new Computer("Bêta", boardBot, boardHuman);
-        GameModel game = new GameModel(human, bot, new ArrayList<>());
-
-        new Gui(game); // Lancer la fenêtre GUI dans le thread EDT // en suspens j'ai plus d'idée
-    });
-}
-
-
-
+            Board boardHuman = new Board();
+            Board boardBot = new Board();
+            Human human = new Human("humain", boardHuman, boardBot);
+            Computer bot = new Computer("bot", boardBot, boardHuman);
+            GameModel game = new GameModel(human, bot, new ArrayList<>());
+            new Gui(game);
+        });
+    }
 }

@@ -18,48 +18,12 @@ public class GameModel extends AbstractModeleEcoutable{
         this.currentPlayer = human;
     }
 
-    public void startGame(){
-        String winner = "";
-        while(isGameOver() == false){
-            Coordinate target = currentPlayer.coup();
-            boolean flag = currentPlayer.Shoot(target);
-            fireChange();
-            if(!flag){
-                System.out.println("Vous avez déjà tiré sur cette cellule !");
-            }
-            Players ennemy = switchPlayer();
-            gameOver = ennemy.allSunk();
-            if(gameOver){
-                winner = currentPlayer.toString();
-                fireChange();
-                //ennemy.getMyBoard().displayBoard();
-            }
-            // 
-            System.out.println("le plateau du joueur : "+currentPlayer.toString());
-            currentPlayer.getMyBoard().displayBoard();
-            currentPlayer = switchPlayer();
-            fireChange();
-
-
-            
-        }
-        
-        System.out.println("le gagnant est : "+winner);
-
-
-    }
     public boolean isGameOver(){
+        fireChange();
         return this.gameOver == true;
 
     }
 
-    public Players switchPlayer() {
-        if(this.currentPlayer.equals(human)){
-            return bot;
-        } else {
-            return human;
-        }
-    }
 
     public Players getWinner(){
         return currentPlayer;
@@ -73,6 +37,23 @@ public class GameModel extends AbstractModeleEcoutable{
 
     public Players getBot(){
         return this.bot;
+    }
+
+    public void setGameOver(){
+        fireChange();
+        this.gameOver = true;}
+
+    public Players getCurentPlayer(){
+        return this.currentPlayer;
+    }
+
+    public void setCurentPlayer(){
+        fireChange();
+        if(currentPlayer.equals(human)){
+            currentPlayer = bot;
+        } else {
+            currentPlayer = human;
+        }
     }
 
 
