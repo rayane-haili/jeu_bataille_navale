@@ -4,6 +4,7 @@ import battleship.util.EcouteurModele;
 import battleship.modele.*;
 import javax.swing.JPanel;
 import java.awt.*;
+import java.util.List;
 
 
 public class ViewBattle extends JPanel implements EcouteurModele {
@@ -83,7 +84,27 @@ public void paintComponent(Graphics g){
 
 
         }
-    } 
+    }
+    /*for(int k=0; k<5;k++){
+        if(game.getBot().getShip().get(k).checkSunk() == true){
+            List<Coordinate> coord = this.game.getHuman().getShip().get(k).getCoordinates();
+            int x1 = coord.get(0).getX()* CELL_SIZE;
+            int x2 = coord.get(coord.size()-1).getX()* CELL_SIZE;
+            int y1 = (coord.get(0).getY().charAt(0) - 'A') + 1* CELL_SIZE;
+            int y2 = (coord.get(coord.size() - 1).getY().charAt(0) - 'A') + 1* CELL_SIZE;
+            int x = Math.min(x1,x2);
+            int y = Math.min(y1,y2);
+            int width = Math.abs(x2-x1);
+            int height = Math.abs(y2-y1);
+            g.setColor(Color.RED);
+            g.drawOval(x,y,width,height);
+
+
+
+
+
+        }
+    } */
 }
 @Override
 public  void modeleMisAjour(Object source ){

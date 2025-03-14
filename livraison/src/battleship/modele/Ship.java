@@ -83,9 +83,10 @@ public boolean setCoordinates(Coordinate head, Coordinate dir) {
 
 
     public boolean checkSunk(){
-        return this.length == 0 ;
+       return this.length == 0;
     }
 
+    
 
 
 

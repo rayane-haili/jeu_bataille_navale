@@ -74,8 +74,6 @@ public class Gui extends JFrame {
         // Calculer les décalages des grilles J'AI FAIS CECI A CAUSE DU DECALLAGE DE LA GRILLE SIGNE ANOUAR
         offsetXBot = vue.getWidth() / 5;
         offsetYBot = vue.getHeight() / 5;
-        offsetXHuman = 10 * CELL_SIZE + 50 + vue.getWidth() / 5; 
-        offsetYHuman = vue.getHeight() / 5; 
     }
 
     public void giveMeCoord() {
@@ -83,7 +81,7 @@ public class Gui extends JFrame {
         String c = col.getText();
         int l2 = Integer.parseInt(line2.getText());
         String c2 = col2.getText();
-
+        JOptionPane.showMessageDialog(this, "navire placé "+(shipCount+1)+"/5");
         boolean flag = this.game.getHuman().placeShip(l, c, l2, c2, shipCount);
         List<Coordinate> coord = this.game.getHuman().getShip().get(shipCount).getCoordinates();
 
@@ -100,7 +98,10 @@ public class Gui extends JFrame {
             for (Coordinate co : coord) {
                 set.add(co);
             }
-            shipCount++;
+        if(shipCount < 5){
+           shipCount++;
+        }
+            
         } else {
             JOptionPane.showMessageDialog(this, "Placement invalide. Réessayer.");
             return;
@@ -123,17 +124,15 @@ public class Gui extends JFrame {
                         int y = e.getY();
 
                        
-                        if (x >= offsetXBot && x < offsetXBot + 10 * CELL_SIZE &&
-                            y >= offsetYBot && y < offsetYBot + 10 * CELL_SIZE) {
+                        if (x >= offsetXBot && x < offsetXBot + 20 * CELL_SIZE &&
+                            y >= offsetYBot && y < offsetYBot + 20 * CELL_SIZE) {
                             int colIndex = (x - offsetXBot) / CELL_SIZE;
                             int rowIndex = (y - offsetYBot) / CELL_SIZE-1;
                             target = new Coordinate(rowIndex + 1, String.valueOf((char) ('A' + colIndex)));
                             boolean hit = game.getHuman().Shoot(target);
-                            if (hit) {
-                                vue.repaint(); 
-                            }
                             isHumanTurn = false; 
                             botTurn(); 
+                           
                         }
                     }
                 }
@@ -145,13 +144,18 @@ public class Gui extends JFrame {
         if (!game.isGameOver()) {
             target = game.getBot().coup();
             boolean hit = game.getBot().Shoot(target);
-            vue.repaint();
 
-            if (game.getBot().allSunk()) {
+            if (game.getHuman().allSunk()) {
                 JOptionPane.showMessageDialog(this, "Le gagnant est " + game.getBot().toString());
                 game.setGameOver();
+                return;
+            } else if(game.getBot().allSunk()){
+                JOptionPane.showMessageDialog(this, "Le gagnant est " + game.getHuman().toString());
+                game.setGameOver();
+                return;
+                 
             } else {
-                isHumanTurn = true; 
+                isHumanTurn = true;
             }
         }
     }
@@ -164,6 +168,7 @@ public class Gui extends JFrame {
             Computer bot = new Computer("bot", boardBot, boardHuman);
             GameModel game = new GameModel(human, bot, new ArrayList<>());
             new Gui(game);
+            //new Gui(game);
         });
     }
 }
