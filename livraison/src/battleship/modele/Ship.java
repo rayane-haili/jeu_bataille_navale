@@ -27,46 +27,34 @@ public class Ship{
 
 public boolean setCoordinates(Coordinate head, Coordinate dir) {
     int headRow = head.getX();
-    String headCol = head.getY();
+    char headCol = head.getY().charAt(0);
     int dirRow = dir.getX();
-    String dirCol = dir.getY();
-
-    if (headCol.length() != 1 || dirCol.length() != 1) {
-        System.out.println("1ere " + headCol.length() + " " + dirCol.length());
-        return false;
+    char dirCol = dir.getY().charAt(0);
+    int row = dirRow- headRow;
+    int column = dirCol - headCol;
+    if(headRow >= 1 && headRow <= 10 && dirRow >= 1 && dirRow <= 10){
+        if(headCol >= 65 && headCol <= 74 && dirCol >= 65 && dirCol <= 74){
+            if(row == 0 ^ column == 0){
+                if(Math.abs(row) == 1 ^ Math.abs(column) == 1){
+                    coordinates.add(head);
+                    coordinates.add(dir);
+                    for (int i = 1; i < length-1; i++) {
+                        int newRow = dirRow + i * row;
+                        char newCol = (char) (dirCol + i * column);
+                        System.out.println("row="+newRow+" col="+newCol);
+                        if(newRow >= 1 && newRow <= 10 && newCol >= 65 && newCol <= 74){
+                            coordinates.add(new Coordinate(newRow, String.valueOf(newCol)));
+                        }
+                        else{
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+            }
+        }
     }
-
-    char headColChar = headCol.charAt(0);
-    char dirColChar = dirCol.charAt(0);
-    int rowDiff = Math.abs(dirRow - headRow);
-    int colDiff = Math.abs(headColChar - dirColChar);
-
-    if (rowDiff != 0 && colDiff != 0) {
-        System.out.println("2ere");
-        return false;
-    }
-
-    int rowStep = Integer.signum(dirRow - headRow);
-    int colStep = Integer.signum(dirColChar - headColChar);
-
-    int maxRow = 10;
-    char maxCol = 'J';
-    int lastRow = headRow + (length - 1) * rowStep;
-    char lastCol = (char) (headColChar + (length - 1) * colStep);
-
-    if (lastRow < 1 || lastRow > maxRow || lastCol < 'A' || lastCol > maxCol) {
-        System.out.println("3ere");
-        return false;
-    }
-
-
-    for (int i = 0; i < length; i++) {
-        int newRow = headRow + i * rowStep;
-        char newCol = (char) (headColChar + i * colStep);
-        coordinates.add(new Coordinate(newRow, String.valueOf(newCol)));
-    }
-
-    return true;
+    return false;
 }
 
 

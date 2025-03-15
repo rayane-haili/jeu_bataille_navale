@@ -81,10 +81,8 @@ public class Gui extends JFrame {
         String c = col.getText();
         int l2 = Integer.parseInt(line2.getText());
         String c2 = col2.getText();
-        JOptionPane.showMessageDialog(this, "navire placé "+(shipCount+1)+"/5");
         boolean flag = this.game.getHuman().placeShip(l, c, l2, c2, shipCount);
         List<Coordinate> coord = this.game.getHuman().getShip().get(shipCount).getCoordinates();
-
         if (flag) {
             for (Coordinate co : coord) {
                 if (set.contains(co)) {
@@ -92,27 +90,23 @@ public class Gui extends JFrame {
                     break;
                 }
             }
-        }
+            if (flag) {
+                for (Coordinate co : coord) {
+                    set.add(co);
+                }
+            }            
 
-        if (flag) {
-            for (Coordinate co : coord) {
-                set.add(co);
-            }
-        if(shipCount < 5){
-           shipCount++;
         }
-            
-        } else {
-            JOptionPane.showMessageDialog(this, "Placement invalide. Réessayer.");
+        if(!flag){
+            JOptionPane.showMessageDialog(this, "Placement invalide. Réessayer...");
             return;
         }
-
-        line.setText("");
-        col.setText("");
-        line2.setText("");
-        col2.setText("");
-
+        if(shipCount < 5){
+            JOptionPane.showMessageDialog(this, "navire placé "+(shipCount+1)+"/5");
+            shipCount++;
+        }
         if (shipCount == 5) {
+            System.out.println("demarrage du jeu");
             // Tous les navires sont placés, démarrer le jeu
             game.getBot().placeShip(0, "", 0, "", 0);
             isHumanTurn = true;
@@ -138,6 +132,10 @@ public class Gui extends JFrame {
                 }
             });
         }
+        line.setText("");
+        col.setText("");
+        line2.setText("");
+        col2.setText("");
     }
 
     private void botTurn() {
