@@ -26,6 +26,10 @@ public class Ship{
 
 
 public boolean setCoordinates(Coordinate head, Coordinate dir) {
+    if(this.coordinates.size() != 0){
+        this.coordinates.clear();
+        this.coordinates = new ArrayList<>();
+    }
     int headRow = head.getX();
     char headCol = head.getY().charAt(0);
     int dirRow = dir.getX();

@@ -93,6 +93,8 @@ public class Gui extends JFrame {
             if (flag) {
                 for (Coordinate co : coord) {
                     set.add(co);
+                    // Ajout du Bateau dans la grille.
+                    this.game.getHuman().getMyBoard().placeShip(this.game.getHuman().getShip().get(shipCount));
                 }
             }            
 

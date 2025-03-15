@@ -12,16 +12,10 @@ public class Human extends Players {
     
     @Override
     public boolean placeShip(int x1, String y1, int x2, String y2,int indice){
-
         Coordinate head = new Coordinate(x1,y1);
         Coordinate direction = new Coordinate(x2,y2);
         boolean flag = ships.get(indice).setCoordinates(head,direction);
-        if(flag){
-            this.myBoard.placeShip(ships.get(indice));
-            return true;
-
-        }
-        return false;
+        return flag;
     }
     @Override
     public Coordinate coup() {
