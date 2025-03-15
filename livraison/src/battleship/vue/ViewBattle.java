@@ -53,7 +53,7 @@ public void paintComponent(Graphics g){
         }
     }
     //Human
-     g.setFont(new Font("Arial",Font.BOLD,16));
+    g.setFont(new Font("Arial",Font.BOLD,16));
     String[] colon2 = {"A","B","C","D","E","F","G","H","I","J"};
     String[] line2 = {"1","2","3","4","5","6","7","8","9","10"};
     for(int k=0; k<=9;k++){
@@ -80,31 +80,34 @@ public void paintComponent(Graphics g){
                 g.fillOval(x + CELL_SIZE / 4 + +this.getWidth()/5, y + CELL_SIZE / 4 +this.getHeight()/5, CELL_SIZE / 2, CELL_SIZE / 2);
                 g.setColor(Color.LIGHT_GRAY);
             }
-
-
-
         }
     }
-    /*for(int k=0; k<5;k++){
+    for(int k=0; k<5;k++){
         if(game.getBot().getShip().get(k).checkSunk() == true){
-            List<Coordinate> coord = this.game.getHuman().getShip().get(k).getCoordinates();
-            int x1 = coord.get(0).getX()* CELL_SIZE;
-            int x2 = coord.get(coord.size()-1).getX()* CELL_SIZE;
-            int y1 = (coord.get(0).getY().charAt(0) - 'A') + 1* CELL_SIZE;
-            int y2 = (coord.get(coord.size() - 1).getY().charAt(0) - 'A') + 1* CELL_SIZE;
-            int x = Math.min(x1,x2);
-            int y = Math.min(y1,y2);
-            int width = Math.abs(x2-x1);
-            int height = Math.abs(y2-y1);
-            g.setColor(Color.RED);
-            g.drawOval(x,y,width,height);
-
-
-
-
-
+            int offsetXBot = getWidth() / 5;
+            int offsetYBot = getHeight() / 5;
+            List<Coordinate> coord = this.game.getBot().getShip().get(k).getCoordinates();
+            int x = coord.get(0).getX()-1;
+            int y = (coord.get(0).getY().charAt(0) - 'A');
+            int x2 = coord.get(coord.size()-1).getX()-x;
+            int y2 = (coord.get(coord.size()-1).getY().charAt(0) - 'A')-y+1;
+            g.setColor(Color.BLACK);
+            g.drawOval(offsetXBot+CELL_SIZE*y,offsetYBot+CELL_SIZE*x,CELL_SIZE*y2,CELL_SIZE*x2);
         }
-    } */
+    }
+    for(int l=0; l<5;l++){
+        int offsetXBot = getWidth() / 5;
+        int offsetYBot = getHeight() / 5;
+        List<Coordinate> coord = this.game.getHuman().getShip().get(l).getCoordinates();
+        if(coord.size() != 0){
+            int x = coord.get(0).getX()-1;
+            int y = (coord.get(0).getY().charAt(0) - 'A');
+            int x2 = coord.get(coord.size()-1).getX()-x;
+            int y2 = (coord.get(coord.size()-1).getY().charAt(0) - 'A')-y+1;
+            g.setColor(Color.BLACK);
+            g.drawOval(offsetXBot+CELL_SIZE*y+10*CELL_SIZE+ESPACE_ENTRE_GRILLE,offsetYBot+CELL_SIZE*x,CELL_SIZE*y2,CELL_SIZE*x2);
+        }
+    }
 }
 @Override
 public  void modeleMisAjour(Object source ){

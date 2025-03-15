@@ -23,7 +23,7 @@ public class Computer extends Players {
             choice1.add(new Coordinate(6,"J"));
             choice1.add(new Coordinate(7,"J"));
             choice1.add(new Coordinate(8,"B"));
-            choice1.add(new Coordinate(8,"D"));
+            choice1.add(new Coordinate(8,"C"));
             choice1.add(new Coordinate(10,"E"));
             choice1.add(new Coordinate(9,"E"));
             /**choix2-------------------------------------*/
