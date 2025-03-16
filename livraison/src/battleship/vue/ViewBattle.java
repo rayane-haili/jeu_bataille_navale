@@ -77,37 +77,81 @@ public void paintComponent(Graphics g){
                 else{
                     g.setColor(Color.GREEN);
                 }
-                g.fillOval(x + CELL_SIZE / 4 + +this.getWidth()/5, y + CELL_SIZE / 4 +this.getHeight()/5, CELL_SIZE / 2, CELL_SIZE / 2);
+                g.fillOval(x + CELL_SIZE / 4 + this.getWidth()/5, y + CELL_SIZE / 4 +this.getHeight()/5, CELL_SIZE / 2, CELL_SIZE / 2);
                 g.setColor(Color.LIGHT_GRAY);
             }
         }
     }
     for(int k=0; k<5;k++){
-        if(game.getBot().getShip().get(k).checkSunk() == true){
+        if(game.getBot().getShip().get(k).checkSunk()){
             int offsetXBot = getWidth() / 5;
             int offsetYBot = getHeight() / 5;
             List<Coordinate> coord = this.game.getBot().getShip().get(k).getCoordinates();
-            int x = coord.get(0).getX()-1;
-            int y = (coord.get(0).getY().charAt(0) - 'A');
-            int x2 = coord.get(coord.size()-1).getX()-x;
-            int y2 = (coord.get(coord.size()-1).getY().charAt(0) - 'A')-y+1;
+        
+            // Coordonnées de la tête du navire
+            int x = coord.get(0).getX() - 1;
+            int y = coord.get(0).getY().charAt(0) - 'A';
+            
+            // Coordonnées de la queue du navire
+            int x0 = coord.get(coord.size() - 1).getX();
+            int y0 = (coord.get(coord.size() - 1).getY().charAt(0) - 'A') + 1;
+            
+            // Diff entre la queue et la tête
+            int x2 = Math.abs(x0 - x); // Diff absolue en x
+            int y2 = Math.abs(y0 - y); // Diff absolue en y
+            
+            // Dessiner l'ovale
             g.setColor(Color.BLACK);
-            g.drawOval(offsetXBot+CELL_SIZE*y,offsetYBot+CELL_SIZE*x,CELL_SIZE*y2,CELL_SIZE*x2);
+        
+            if (x > x0) {
+                // Si la tête est en bas de la queue, on part de la queue
+                int ovalX = offsetXBot + CELL_SIZE * y0;
+                int ovalY = offsetYBot + CELL_SIZE * x0;
+                System.out.println(x2);
+                g.drawOval(ovalX - CELL_SIZE, ovalY-CELL_SIZE, CELL_SIZE * y2, CELL_SIZE * x2 + 2*CELL_SIZE);
+            } else {
+                // Sinon, on part de la tête
+                int ovalX = offsetXBot + CELL_SIZE * y;
+                int ovalY = offsetYBot + CELL_SIZE * x;
+                g.drawOval(ovalX, ovalY, CELL_SIZE * y2, CELL_SIZE * x2);
+            }
         }
     }
-    for(int l=0; l<5;l++){
+   for (int l = 0; l < 5; l++) {
         int offsetXBot = getWidth() / 5;
         int offsetYBot = getHeight() / 5;
         List<Coordinate> coord = this.game.getHuman().getShip().get(l).getCoordinates();
-        if(coord.size() != 0){
-            int x = coord.get(0).getX()-1;
-            int y = (coord.get(0).getY().charAt(0) - 'A');
-            int x2 = coord.get(coord.size()-1).getX()-x;
-            int y2 = (coord.get(coord.size()-1).getY().charAt(0) - 'A')-y+1;
+        
+        if (coord.size() != 0) {
+            // Coordonnées de la tête du navire
+            int x = coord.get(0).getX() - 1;
+            int y = coord.get(0).getY().charAt(0) - 'A';
+            
+            // Coordonnées de la queue du navire
+            int x0 = coord.get(coord.size() - 1).getX();
+            int y0 = (coord.get(coord.size() - 1).getY().charAt(0) - 'A') + 1;
+            
+            // Diff entre la queue et la tête
+            int x2 = Math.abs(x0 - x); // Diff absolue en x
+            int y2 = Math.abs(y0 - y); // Diff absolue en y
+            
+            // Dessiner l'ovale
             g.setColor(Color.BLACK);
-            g.drawOval(offsetXBot+CELL_SIZE*y+10*CELL_SIZE+ESPACE_ENTRE_GRILLE,offsetYBot+CELL_SIZE*x,CELL_SIZE*y2,CELL_SIZE*x2);
+            
+            if (x > x0) {
+                // Si la tête est en bas de la queue, on part de la queue
+                int ovalX = offsetXBot + CELL_SIZE * y0 + 10 * CELL_SIZE + ESPACE_ENTRE_GRILLE;
+                int ovalY = offsetYBot + CELL_SIZE * x0;
+                System.out.println(x2);
+                g.drawOval(ovalX - CELL_SIZE, ovalY-CELL_SIZE, CELL_SIZE * y2, CELL_SIZE * x2 + 2*CELL_SIZE);
+            } else {
+                // Sinon, on part de la tête
+                int ovalX = offsetXBot + CELL_SIZE * y + 10 * CELL_SIZE + ESPACE_ENTRE_GRILLE;
+                int ovalY = offsetYBot + CELL_SIZE * x;
+                g.drawOval(ovalX, ovalY, CELL_SIZE * y2, CELL_SIZE * x2);
+            }
         }
-    }
+}
 }
 @Override
 public  void modeleMisAjour(Object source ){
