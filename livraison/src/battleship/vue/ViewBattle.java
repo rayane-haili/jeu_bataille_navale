@@ -118,7 +118,6 @@ public void paintComponent(Graphics g){
         }
     }
    for (int l = 0; l < 5; l++) {
-    if(game.getHuman().getShip().get(l).checkSunk()){
         int offsetXBot = getWidth() / 5;
         int offsetYBot = getHeight() / 5;
         List<Coordinate> coord = this.game.getHuman().getShip().get(l).getCoordinates();
@@ -153,7 +152,7 @@ public void paintComponent(Graphics g){
             }
         }
 }
-}
+
 }
 @Override
 public  void modeleMisAjour(Object source){
