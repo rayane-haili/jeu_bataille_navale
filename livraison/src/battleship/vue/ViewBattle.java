@@ -109,6 +109,10 @@ public void paintComponent(Graphics g){
                 int ovalY = offsetYBot + CELL_SIZE * x0;
                 System.out.println(x2);
                 g.drawOval(ovalX - CELL_SIZE, ovalY-CELL_SIZE, CELL_SIZE * y2, CELL_SIZE * x2 + 2*CELL_SIZE);
+            } else if(y>y0){
+                int ovalX = offsetXBot + CELL_SIZE * y0;
+                int ovalY = offsetYBot + CELL_SIZE * x0;
+                g.drawOval(ovalX - CELL_SIZE, ovalY-CELL_SIZE, CELL_SIZE * y2 + 2*CELL_SIZE, CELL_SIZE * x2);
             } else {
                 // Sinon, on part de la tête
                 int ovalX = offsetXBot + CELL_SIZE * y;
@@ -142,8 +146,12 @@ public void paintComponent(Graphics g){
                 // Si la tête est en bas de la queue, on part de la queue
                 int ovalX = offsetXBot + CELL_SIZE * y0 + 10 * CELL_SIZE + ESPACE_ENTRE_GRILLE;
                 int ovalY = offsetYBot + CELL_SIZE * x0;
-                System.out.println(x2);
                 g.drawOval(ovalX - CELL_SIZE, ovalY-CELL_SIZE, CELL_SIZE * y2, CELL_SIZE * x2 + 2*CELL_SIZE);
+            } else if(y>y0){
+                int ovalX = offsetXBot + CELL_SIZE * y0 + 10 * CELL_SIZE + ESPACE_ENTRE_GRILLE;
+                int ovalY = offsetYBot + CELL_SIZE * x0;
+                g.drawOval(ovalX - CELL_SIZE, ovalY-CELL_SIZE, CELL_SIZE * y2 + 2*CELL_SIZE, CELL_SIZE * x2);
+
             } else {
                 // Sinon, on part de la tête
                 int ovalX = offsetXBot + CELL_SIZE * y + 10 * CELL_SIZE + ESPACE_ENTRE_GRILLE;

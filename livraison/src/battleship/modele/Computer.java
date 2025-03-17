@@ -16,8 +16,8 @@ public class Computer extends Players {
         this.configuration = new ArrayList<>();
              /**  choix1 -------------------------------*/
             List<Coordinate> choice1 = new ArrayList<>();
-            choice1.add(new Coordinate(1,"A"));
-            choice1.add(new Coordinate(1,"B"));
+            choice1.add(new Coordinate(1,"E"));
+            choice1.add(new Coordinate(1,"D"));
             choice1.add(new Coordinate(3,"F"));
             choice1.add(new Coordinate(4,"F"));
             choice1.add(new Coordinate(6,"J"));
@@ -86,7 +86,7 @@ public class Computer extends Players {
     @Override
     public boolean placeShip(int x1,String y1, int x2, String y2,int z){
         Random random = new Random();
-        int indexAlea = random.nextInt(configuration.size());
+        int indexAlea = 0;//random.nextInt(configuration.size());
         List<Coordinate> flote = configuration.get(indexAlea);
         int i = 0;
         for (int k = 0; k < flote.size() - 1; k += 2) {
