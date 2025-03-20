@@ -1,15 +1,26 @@
 package battleship.modele;
+
 import java.util.HashSet;
 import java.util.Set;
 import java.util.Random;
 import java.util.List;
 import java.util.ArrayList;
 
-
+/**
+ * Classe Computeur représentant un bot.
+ * @param already ensemble de Coordinate déjà touchées.
+ * @param configuration grille de Coordinate représentant les coordonnées des bateaux du bot.
+ */
 public class Computer extends Players {
     //private HashSet<Coordinate> choice;
-    Set<Coordinate> alreadyShoot;
-    List<List<Coordinate>> configuration;
+    private Set<Coordinate> alreadyShoot;
+    private List<List<Coordinate>> configuration;
+    /**
+     * Constructeur de la classe Computer
+     * @param name chaine de caractère représentant le nom du bot.
+     * @param myBoard objet du type Board représentant le Board du Bot.
+     * @param enemyBoard objet du type Board représentant le Board du joueur adverse.
+     */
     public Computer(String name, Board myBoard, Board enemyBoard){
         super(name,myBoard,enemyBoard);
         this.alreadyShoot = new HashSet<>();
@@ -83,10 +94,18 @@ public class Computer extends Players {
         
     }
 
+    /**
+     * Méthode qui placeShip choisit une configuration aléatoirement et place les bateaux sur le Board du bot.
+     * @param x1 entier représentant la ligne de la tête du bateau.
+     * @param y1 chaine de caractère représentant la ligne de la tête du bateau.
+     * @param x2 entier représentant la ligne de la direction du bateau.
+     * @param y2 chaine de caractère représentant la ligne de la direction du bateau.
+     * @param z entier représentant l'indice du bateau.
+     */
     @Override
     public boolean placeShip(int x1,String y1, int x2, String y2,int z){
         Random random = new Random();
-        int indexAlea = 0;//random.nextInt(configuration.size());
+        int indexAlea = random.nextInt(configuration.size());
         List<Coordinate> flote = configuration.get(indexAlea);
         int i = 0;
         for (int k = 0; k < flote.size() - 1; k += 2) {
@@ -105,7 +124,9 @@ public class Computer extends Players {
         return true;
     }
 
-    
+    /**
+     * Méthode coup qui tire aléatoirement sur une case non touchée du Board. 
+     */
     @Override
     public Coordinate coup(){
         Random rand = new Random();
