@@ -1,7 +1,9 @@
 
 package battleship.vue;
-import battleship.util.EcouteurModele;
-import battleship.modele.*;
+//import battleship.util.EcouteurModele;
+import battleship.modele.grid.*;
+import battleship.modele.player.*;
+import battleship.modele.util.*;
 import javax.swing.JPanel;
 import java.awt.*;
 import java.util.List;

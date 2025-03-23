@@ -1,7 +1,8 @@
 package battleship.gui;
-import battleship.modele.*;
+import battleship.modele.grid.*;
+import battleship.modele.player.*;
 import battleship.vue.*;
-import battleship.util.*;
+//import battleship.util.*;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.HashSet;

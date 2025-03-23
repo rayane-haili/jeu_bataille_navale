@@ -1,4 +1,4 @@
-<project name="Lsystem" default="compile">
+<project name="BatailleNavale" default="compile">
   
   <!-- Target pour la compilation -->
   <target name="compile">
