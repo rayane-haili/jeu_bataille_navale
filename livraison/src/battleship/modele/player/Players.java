@@ -1,17 +1,27 @@
 package battleship.modele.player;
 
 import battleship.modele.grid.*;
-
 import java.util.ArrayList;
 import java.util.List;
 
-
+/**
+ * Classe abstraite Players représentant tout type de joueur.
+ * @param name chaine de caractère représentant le nom du joueur.
+ * @param ships une liste de bateaux appartenant au joueur.
+ * @param myBoard objet du type Board représentant le Board du joueur.
+ * @param enemyBoard objet du type Board représentant le Board du joueur adverse.
+ */
 public abstract class Players {
     protected String name;
     protected List<Ship> ships;
     protected Board myBoard;
     protected Board enemyBoard;
-
+    /**
+     * Constructeur de la classe abstraite Players.
+     * @param name chaine de caractère représentant le nom du bot.
+     * @param myBoard objet du type Board représentant le Board du bot.
+     * @param enemyBoard objet du type Board représentant le Board du joueur adverse.
+     */
     public Players(String name, Board myBoard , Board enemyBoard){
         this.myBoard = myBoard;
         this.enemyBoard = enemyBoard;
@@ -25,14 +35,30 @@ public abstract class Players {
 
     }
 
+    /**
+     * Accesseur de l'attribut ships.
+     */
+    public List<Ship> getShip(){
+        return this.ships;
+    }
+
+    /**
+     * Accesseur de l'attribut myBoard.
+     */
     public Board getMyBoard(){
         return this.myBoard;
     }
 
+    /**
+     * Accesseur de l'attribut myEnemyBoard.
+     */
     public Board getEnnemyBoard(){
         return this.enemyBoard;
     }
 
+    /**
+     * Méthode allSunk qui renvoie un booléen, vrai si tout les bateaux sont coulés, sinon false.
+     */
     public boolean allSunk() {
         for(int i=0; i< ships.size();i++){
             if(ships.get(i).getLength() != 0){
@@ -41,7 +67,12 @@ public abstract class Players {
         }
         return true;
     }
-    public boolean Shoot(Coordinate targetCoord){
+
+    /**
+     * Méthode shoot qui met à jour la cellule en paramètre.
+     * @param targetCoord objet de type Cell, la coordonnées touchée.
+     */
+    public boolean shoot(Coordinate targetCoord){
         Cell target = this.getEnnemyBoard().getCell(targetCoord);
         if(!target.getIsShoot()){
             if(target.getIsOccuped()){
@@ -54,16 +85,12 @@ public abstract class Players {
         return false;
     }
 
+    /**
+     * Redéfinition de la méthode toString affichant le nom du joueur.
+     */
     @Override
     public String toString(){
         return this.name;
-    }
-
-
-
-
-    public List<Ship> getShip(){
-        return this.ships;
     }
 
     

@@ -9,7 +9,7 @@ public class AfficheurIterator {
   
     /**
      * Méthode afficheElements (main).
-     * @param i un iterateur.
+     * @param i objet de type Iterator sur un type quelconque.
      */
     public static void afficheElements(Iterator<?> i){
         System.out.println("\n");

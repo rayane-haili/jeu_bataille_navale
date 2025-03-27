@@ -1,16 +1,15 @@
 package battleship.modele.grid;
 
-
 import battleship.modele.iterator.*;
-
-
 import battleship.modele.player.*;
-
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.HashSet;
 
+/**
+ * Classe Laucheur, l'orchestreur de jeu dans sa version terminal.
+ */
 public class Launcher {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);

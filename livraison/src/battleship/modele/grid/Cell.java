@@ -11,7 +11,7 @@ public class Cell{
     private Ship hasShip;
     private boolean isShoot;
     /** 
-     * Constructeur de la clasee Cell.
+     * Constructeur de la classe Cell.
      */
     public Cell(){
         this.isOccuped = false;

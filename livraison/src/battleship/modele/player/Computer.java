@@ -11,24 +11,23 @@ import java.util.ArrayList;
 
 /**
  * Classe Computeur représentant un bot.
- * @param already ensemble de Coordinate déjà touchées.
- * @param configuration grille de Coordinate représentant les coordonnées des bateaux du bot.
+ * @param alreadyShoot ensemble de coordonnées déjà touchées.
+ * @param configuration grille de coordonnées représentant les coordonnées des bateaux du bot.
  */
 public class Computer extends Players {
-    //private HashSet<Coordinate> choice;
     private Set<Coordinate> alreadyShoot;
     private List<List<Coordinate>> configuration;
     /**
      * Constructeur de la classe Computer
      * @param name chaine de caractère représentant le nom du bot.
-     * @param myBoard objet du type Board représentant le Board du Bot.
+     * @param myBoard objet du type Board représentant le Board du bot.
      * @param enemyBoard objet du type Board représentant le Board du joueur adverse.
      */
     public Computer(String name, Board myBoard, Board enemyBoard){
         super(name,myBoard,enemyBoard);
         this.alreadyShoot = new HashSet<>();
         this.configuration = new ArrayList<>();
-             /**  choix1 -------------------------------*/
+            /**  choix1 -------------------------------*/
             List<Coordinate> choice1 = new ArrayList<>();
             choice1.add(new Coordinate(1,"E"));
             choice1.add(new Coordinate(1,"D"));
@@ -79,7 +78,7 @@ public class Computer extends Players {
             /**choix5-------------------------------------*/
             List<Coordinate> choice5 = new ArrayList<>();
             choice5.add(new Coordinate(1,"B"));
-            choice5.add(new Coordinate(3,"B"));
+            choice5.add(new Coordinate(2,"B"));
             choice5.add(new Coordinate(6,"A"));
             choice5.add(new Coordinate(6,"B"));
             choice5.add(new Coordinate(3,"E"));
@@ -98,11 +97,11 @@ public class Computer extends Players {
     }
 
     /**
-     * Méthode qui placeShip choisit une configuration aléatoirement et place les bateaux sur le Board du bot.
+     * Méthode placeShip qui choisit une configuration aléatoirement et place les bateaux sur le Board du bot.
      * @param x1 entier représentant la ligne de la tête du bateau.
-     * @param y1 chaine de caractère représentant la ligne de la tête du bateau.
+     * @param y1 chaine de caractère représentant la colonne de la tête du bateau.
      * @param x2 entier représentant la ligne de la direction du bateau.
-     * @param y2 chaine de caractère représentant la ligne de la direction du bateau.
+     * @param y2 chaine de caractère représentant la colonne de la direction du bateau.
      * @param z entier représentant l'indice du bateau.
      */
     @Override
@@ -121,7 +120,7 @@ public class Computer extends Players {
         System.out.println("Navire " + j + " placé sur " + ships.get(j).getCoordinates());
         }
 
-        // Verification locupation des cells
+        // Verification l'ocupation des cellules.
         System.out.println("Cell (1, F) occupée ? " + myBoard.getCell(new Coordinate(1, "F")).getIsOccuped());
         System.out.println("Cell (4, H) occupée ? " + myBoard.getCell(new Coordinate(4, "H")).getIsOccuped());
         return true;
