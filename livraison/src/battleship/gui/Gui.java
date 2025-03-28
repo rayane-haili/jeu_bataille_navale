@@ -166,7 +166,7 @@ public class Gui extends JFrame {
             Board boardHuman = new Board();
             Board boardBot = new Board();
             Human human = new Human("humain", boardHuman, boardBot);
-            Computer bot = new Computer("bot", boardBot, boardHuman);
+            SmartBot bot = new SmartBot("bot", boardBot, boardHuman);
             GameModel game = new GameModel(human, bot, new ArrayList<>());
             new Gui(game);
             //new Gui(game);
