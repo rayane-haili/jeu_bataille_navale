@@ -54,7 +54,7 @@ public class Launcher {
         Players currentPlayer = human;
         while(game.isGameOver() == false){
             Coordinate target = currentPlayer.coup();
-            boolean flag = currentPlayer.Shoot(target);
+            boolean flag = currentPlayer.shoot(target);
             if(!flag){
                 System.out.println("Vous avez déjà tiré sur cette cellule !");
             }

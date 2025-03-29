@@ -126,7 +126,7 @@ public class Gui extends JFrame {
                             int colIndex = (x - offsetXBot) / CELL_SIZE;
                             int rowIndex = (y - offsetYBot) / CELL_SIZE-1;
                             target = new Coordinate(rowIndex + 1, String.valueOf((char) ('A' + colIndex)));
-                            boolean hit = game.getHuman().Shoot(target);
+                            boolean hit = game.getHuman().shoot(target);
                             isHumanTurn = false; 
                             botTurn(); 
                            
@@ -144,7 +144,7 @@ public class Gui extends JFrame {
     private void botTurn() {
         if (!game.isGameOver()) {
             target = game.getBot().coup();
-            boolean hit = game.getBot().Shoot(target);
+            boolean hit = game.getBot().shoot(target);
 
             if (game.getHuman().allSunk()) {
                 JOptionPane.showMessageDialog(this, "Le gagnant est " + game.getBot().toString());
