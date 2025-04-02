@@ -1,6 +1,5 @@
 
 package battleship.vue;
-//import battleship.util.EcouteurModele;
 import battleship.modele.grid.*;
 import battleship.modele.player.*;
 import battleship.modele.util.*;
@@ -8,7 +7,12 @@ import javax.swing.JPanel;
 import java.awt.*;
 import java.util.List;
 
-
+/**
+ * clasee ViewBattle est une classe qui implemente une vue sur notre modèle.
+ * @param GameModel le modèle.
+ * @param CELL_SIZE définit la taille d'une cellule de la grille.
+ * @param  ESPACE_ENTRE_GRILLE définit la taille entre les deux grilles.
+ */
 public class ViewBattle extends JPanel implements EcouteurModele {
     private final GameModel game;
     private final int CELL_SIZE = 50;
@@ -20,6 +24,9 @@ public class ViewBattle extends JPanel implements EcouteurModele {
     }
 
 @Override
+/**
+ * Méthode paintComponent permettant de dessiner les composants graphiques : ovales, labels des répère, la grille.
+ */
 public void paintComponent(Graphics g){
     super.paintComponent(g);
     //
@@ -47,9 +54,15 @@ public void paintComponent(Graphics g){
     drawOval(g,(getWidth() / 5 ) + 10 * CELL_SIZE + ESPACE_ENTRE_GRILLE , getHeight()/5 , true);
 }
 
+/**
+ * Méthode drawGrid permettant de dessiner une grille en utilisant des rectangles de l'objet graphique.
+ * @param g objet graphique permettant de dessiner dans le panel.
+ * @param offsetX décallage par rapport à la largeur du panel.
+ * @param offsetY décallage par rapport à la hauteur du panel.
+ * @param isHuman booléen vérifiant si c'est le tour de l'humain afin d'activer ou désactiver le mouseListenner.
+ */
 
-
-    public void drawGrid(Graphics g , int offsetX , int offsetY , boolean isHuman){
+public void drawGrid(Graphics g , int offsetX , int offsetY , boolean isHuman){
     Players p = isHuman ? game.getHuman() : game.getBot();
     for(int i=0;i<10;i++){
         for(int j =0;j<10;j++){
@@ -75,7 +88,13 @@ public void paintComponent(Graphics g){
         }
     }
     }
-
+  /**
+ * Méthode drawOval permet de dessiner un oval en utilisant Oval de l'objet graphique répresentant un tir.
+ * @param g objet graphique permettant de dessiner dans le panel.
+ * @param offsetX décallage par rapport à la largeur du panel.
+ * @param offsetY décallage par rapport à la hauteur du panel.
+ * @param isHuman booléen vérifiant si c'est le tour de l'humain afin d'activer ou desactiver le mouseListenner.
+ */
   public void drawOval(Graphics g, int offsetX, int offsetY, boolean isHuman) {
     Players p = isHuman ? game.getHuman() : game.getBot();
 
@@ -117,11 +136,13 @@ public void paintComponent(Graphics g){
 }
 
 @Override
+/**
+ * Méthode modeleMisAjour qui met à jour la vue.
+ * @param source l'objet écouté.
+ */
 public  void modeleMisAjour(Object source){
         repaint();
 }
 
 
 }
-
-//10 * CELL_SIZE + ESPACE_ENTRE_GRILLE

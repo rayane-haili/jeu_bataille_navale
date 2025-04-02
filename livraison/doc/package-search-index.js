@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","url":"allpackages-index.html"},{"l":"battleship.gui"},{"l":"battleship.modele.grid"},{"l":"battleship.modele.iterator"},{"l":"battleship.modele.player"},{"l":"battleship.modele.util"},{"l":"battleship.vue"}]

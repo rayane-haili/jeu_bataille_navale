@@ -2,7 +2,6 @@ package battleship.gui;
 import battleship.modele.grid.*;
 import battleship.modele.player.*;
 import battleship.vue.*;
-//import battleship.util.*;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -13,6 +12,24 @@ import java.awt.event.ActionListener;
 import javax.swing.SwingUtilities;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+/**
+ * Classe Gui qui joue le role de Vue-Controleur.
+ * @param game le modèle sur lequel on agit.
+ * @param shipCount le nombre de navire de chaque joueur.
+ * @param vue  la vue sur le modèle.
+ * @param target    Coordonnée de tir.
+ * @param headLine,headColumn    label indiquant la zone  pour entrer l'abscisse de la tête du navire.
+ * @param directLine,directColumn   label indiquant la zone  pour entrer l'ordonnée de la tête du navire.
+ * @param line,col zone de texte permettant de récupérer les coordonnées de la ligne et la colonne de la tête du navire.
+ * @param line2,col2 zone de texte permettant de récupérer les coordonnées de la ligne et la colonne de la direction du navire.
+ * @param set l'ensemble des cellules déjà touchées.
+ * @param CELL_SIZE la taille de la cellule.
+ * @param isHumanTurn vérifie si c'est le tour de l'humain.
+ * @param offsetXBot  décallage de la grille du bot par rapport à la largeur de l'écran.
+ * @param offsetYBot  décallage de la grillr du bot par rapport à la hauteur de l'écran.
+ * @param offsetXHuman décallage de la grille de l'humain par rapport à la largeur de l'écran.
+ * @param offsetYHuman décallage de la grille de l'humain par rapport à la hauteur de l'écran.
+ */
 public class Gui extends JFrame {
     private final GameModel game;
     private int shipCount;
@@ -76,7 +93,9 @@ public class Gui extends JFrame {
         offsetXBot = vue.getWidth() / 5;
         offsetYBot = vue.getHeight() / 5;
     }
-
+    /**
+     * Méthode giveMeCoord joue le rôle de l'orchestreur du jeu : récupère les coordonnées des navires de l'humain, lance la partie,  change les joueurs, récupère les coups des joueurs
+     */
     public void giveMeCoord() {
         int l = Integer.parseInt(line.getText());
         String c = col.getText();
@@ -140,7 +159,9 @@ public class Gui extends JFrame {
         line2.setText("");
         col2.setText("");
     }
-
+    /**
+     * Méthode botTurn permettant de faire jouer le bot et annonce un gagnant si une des flottes est coulées.
+     */
     private void botTurn() {
         if (!game.isGameOver()) {
             target = game.getBot().coup();
@@ -160,7 +181,9 @@ public class Gui extends JFrame {
             }
         }
     }
-
+    /**
+     * Méthode main qui permet d'assembler toutes les classes et fait une partie.
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             Board boardHuman = new Board();

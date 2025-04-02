@@ -1,0 +1,6 @@
+battleship.gui
+battleship.modele.grid
+battleship.modele.iterator
+battleship.modele.player
+battleship.modele.util
+battleship.vue

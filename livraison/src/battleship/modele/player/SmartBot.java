@@ -5,7 +5,13 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-
+/**
+ * Classe SmartBot est une version améliorée du bot initial qui tire des coups de manière stratégique en se basant sur l'algorithme de Nick Berry.
+ * @param lastShoot les coordonnées du dernier tir.
+ * @param huntMode  booléen vérifiant si l'algorithme est en mode chasse.
+ * @param alreadyShoot ensemble représentant les coordonnées des cellules déjà tirées.
+ * @param potentialTargets ensemble représentant les coordonnées des voisins de la dernière cellule touchée.
+ */
 public class SmartBot extends Computer {
     private Coordinate lastShoot;
     private boolean huntMode; 
@@ -19,7 +25,9 @@ public class SmartBot extends Computer {
         this.alreadyShoot = new HashSet<>();
         this.potentialTargets = new ArrayList<>();
     }
-
+    /**
+     * Methode coup permettant de récupérer les coordonnées de tire du bot;
+     */
     @Override
     public Coordinate coup() {
         Coordinate target;
@@ -58,7 +66,9 @@ public class SmartBot extends Computer {
         return target;
     }
 
-    // Mode chasse : tirer aleatoirement s
+    /**
+     * Méthode hunt permettant de renvoyer une coordonée de tir choisit de manière aléatoire.
+     */
     private Coordinate hunt() {
         Random rand = new Random();
         int ligne = rand.nextInt(10) + 1;
@@ -67,7 +77,9 @@ public class SmartBot extends Computer {
         return new Coordinate(ligne, colonne);
     }
 
-    // Mode acharnement
+    /**
+     * Méthode destroy permettant de retourner une coordonée de tire choisit en fonction des coordonnées du dernier tir réussit.
+     */
     private Coordinate destroy() {
         if (lastShoot != null && !potentialTargets.isEmpty()) {
             return potentialTargets.remove(0);  // Retourner la première cible potentielle
@@ -77,7 +89,10 @@ public class SmartBot extends Computer {
         }
     }
 
-    // Ajoute les cases adjacentes au dernier tir réussie dans la liste des cibles potentieles
+    /**
+     * Méthode addPotentialTargets permettant d'ajouter les voisins du tir réussit.
+     * @param hit coorrdonnée du dernier tir réussit.
+     */
     private void addPotentialTargets(Coordinate hit) {
         int ligne = hit.getX();
         String colonne = hit.getY();
@@ -98,7 +113,10 @@ public class SmartBot extends Computer {
         }
     }
 
-    // Méthode à appeler après un tir pour mettre à jour le mode (hit ou manqué)
+    /**
+     * Méthode updateStrategy permettant de swith de mode : hunt et destroy en fonction du dernier tir.
+     *  @param wasHit coorrdonnée du dernier tir.
+     */
     public void updateStrategy(boolean wasHit) {
         if (wasHit) {
             huntMode = false;  // Passer en mode destruction si le tir a été un succès

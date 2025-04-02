@@ -29,7 +29,7 @@ public abstract class Players {
         this.ships = new ArrayList<>();
         ships.add(new Ship(5));
         ships.add(new Ship(3));
-        ships.add(new Ship(3));
+        ships.add(new Ship(2));
         ships.add(new Ship(3));
         ships.add(new Ship(4));
 
