@@ -1,0 +1,306 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc} 
+\usepackage{hyperref} 
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{amsfonts}
+\usepackage{tikz}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage[linesnumbered,ruled,french,onelanguage]{algorithm2e}
+
+\title{Rapport de Projet : Bataille Navale}
+\author{Abdoul-Bassit Anouar, Haili Rayane, Florentin Briand, Théo Collette}
+\date{\today}
+
+\begin{document}
+\maketitle
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.3\textwidth]{logo.jpg}
+\end{figure}
+
+\newpage
+\tableofcontents
+\newpage
+\section{Introduction}
+\subsection{Présentation générale du projet}
+Dans le cadre de notre deuxième semestre de la seconde année du cycle licence en Informatique, il nous est proposé un projet de 1 mois en Interfaces Graphiques et Design Patterns nous permettant de mettre en pratique nos compétences et nos connaissances vues durant tout le semestre notamment (Generics, Swing, MVC..).  
+\textbf{Bataille navale} est un jeu dans lequel deux joueurs s'affrontent. Chacun doit placer des navires sur une grille tenue secrète, et chaque joueur tente de toucher ceux de son adversaire. Celui qui parvient à couler tous les navires de son adversaire gagne la partie.
+
+\subsection{Objectif du rapport}
+Ce rapport vise à décrire la conception et l’implémentation de notre jeu, en expliquant les choix techniques adoptés.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.1\textwidth]{batailleNavallePic.png}
+    \caption{Demo bataille navale}
+\end{figure}
+
+\newpage
+\section{Conception et Architecture}
+\subsection{Répartition des packages et des classes}
+Pour assurer une bonne organisation du code et respecter \textbf{l'architecture MVC}, nous avons séparé les différentes fonctionnalités du jeu en plusieurs packages. 
+
+\section{Package modèle}
+Le package \textbf{modèle} regroupe l'ensemble de la logique métier du jeu Bataille Navale, ce qui signifie que le jeu pourra être testé sans avoir besoin d'une interface graphique. Ce package est réparti en \textbf{4} sous-packages :
+
+\subsection{Package grid : Gestion de la grille et des navires}
+Ce package regroupe toutes les classes liées à la grille du jeu et à la gestion des navires, constituant ainsi le cœur du modèle.
+
+\begin{itemize}
+    \item \textbf{Board} :  
+    La classe \texttt{Board} permet de gérer la grille sous forme de matrice de cellules, où chaque ligne représente une liste de cellules, d'où le choix de \texttt{MyArrayList<MyArrayList<Cell>> grid}. \newline elle permet le :
+    \begin{itemize}
+        \item Placement des navires.
+        \item Méthodes d'accès aux cellules via des coordonnées.
+        \item Affichage du plateau grâce au pattern \texttt{Iterator}.
+    \end{itemize}
+    \item \textbf{Cell} :  
+    La classe \texttt{Cell} représente une cellule du plateau de jeu. Elle permet de déterminer :
+    \begin{itemize}
+        \item Si la cellule contient un navire ou non.
+        \item Si la cellule est touchée par un tir et affiche un symbole en conséquence :
+        \begin{itemize}
+            \item "X" pour un tir réussi.
+            \item "!" pour un tir manqué.
+            \item " " pour une cellule intacte.
+        \end{itemize}
+    \end{itemize}
+    \item \textbf{Coordinate} :  
+    La classe \texttt{Coordinate} représente les coordonnées d'une case sur la grille du jeu. Elle redéfinit les méthodes \texttt{equals} et \texttt{hashCode} pour permettre une comparaison fiable des objets \texttt{Coordinate} et assurer la cohérence du code de hachage.
+    \item \textbf{Ship} :  
+    La classe \texttt{Ship} représente un navire. Elle initialise la liste des coordonnées du navire en utilisant la méthode \texttt{setCoordinates} :
+    \begin{itemize}
+        \item La méthode prend deux coordonnées \texttt{head} et \texttt{dir}, et vérifie que le placement est valide (horizontal ou vertical).
+        \item Elle garantit que les coordonnées sont dans les limites de la grille.
+        \item Elle génère et stocke toutes les coordonnées du navire.
+        \item Elle retourne \texttt{true} si le placement est réussi, sinon \texttt{false}.
+    \end{itemize}
+
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.1\textwidth]{grid.png}
+    \caption{Diagramme de classes du package Grid}
+\end{figure}
+
+
+\subsection{Package iterator : implémentation du pattern Iterator}
+L'objectif de ce package est d'implémenter le pattern iterator pour parcourir et afficher la grille en console.
+
+\newpage
+
+\subsubsection{Classes principales}
+%\begin{itemize}
+   \textbf{MyArrayListIterator<E>} :
+    \begin{itemize}
+        \item Implémente l'interface \texttt{Iterator<E>} de Java, prend un \texttt{ArrayList<E>} en argument de constructeur, et se comporte comme itérateur sur cet \texttt{ArrayList<E>}.
+        .
+    \end{itemize}
+    
+     \textbf{MyArrayList<E>} :
+    \begin{itemize}
+        \item hérite de \texttt{ArrayList<E>} .
+        \item redéfinit la méthode iterator() pour fournir une instance de notre propre  \texttt{MyArrayListIterator<E>}.
+        
+        \item Surcharge \texttt{toString()} pour eviter le format par defaut d'une ArrayList et adapter l'affichage au besoin du jeu (grille).
+    \end{itemize}
+    
+     \textbf{AfficheurElement} :
+    \begin{itemize}
+        \item Affiche le contenu d'une collection via son \texttt{Iterator}.
+        \item Permet un affichage générique, indépendant de la structure de données.
+    \end{itemize}
+%\end{itemize}
+
+\subsubsection{Utilisation}
+le pattern \texttt{Iterator} est principalement utilisée par la classe \texttt{Board} pour l'affichage de la grille via la méthode \texttt{displayBoard()}
+
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.1\textwidth]{iterator.png}
+    \caption{Diagramme de classes du package Iterator}
+\end{figure}
+
+
+\subsection{Package player }
+L'ojectif de ce package est de gèrer les différents types de joueurs (humain et ordinateur) et leurs interactions avec le jeu.
+
+\subsubsection{Classes principales}
+
+\textbf{Players} : \newline \newline Classe abstraite qui définit le comportement commun à tous les joueurs (\texttt{Human} et \texttt{Bot}).
+
+\begin{itemize}
+    \item Définit les attributs communs aux joueurs, notamment le nom, la liste de navires et les grilles.
+    \item Propose un mécanisme de tir via la fonction \texttt{Shoot()}. À chaque tir sur la grille de l’adversaire, la longueur du navire touché est réduite.
+    \item Vérifie si tous les navires sont coulés en s'assurant que leur longueur est réduite à zéro.
+    \item Contient deux méthodes abstraites : \texttt{placeShip()} et \texttt{coup()}, qui doivent être implémentées par les sous-classes.  \newline \newline
+\end{itemize}
+
+
+
+ \textbf{Human} : \newline \newline
+Héritant de la classe \texttt{Players}, la classe \texttt{Human} gère spécifiquement les actions du joueur humain :
+\begin{itemize}
+    \item Elle permet de placer manuellement les navires en redéfinissant \texttt{placeShip()} qui utilise \texttt{setCoordinates()} de \texttt{Ship} pour valider le placement
+    \item la methode \texttt{coup} demande au joueur de saisir les coordonnées et vérifie qu'elles sont valides. \newline \newline
+\end{itemize} 
+
+
+ \textbf{Computer} : \newline \newline
+Héritant aussi de la classe \texttt{Players}, la classe \texttt{Computer} gère spécifiquement les actions du joueur bot :
+
+\begin{itemize}
+    \item Dispose de 5 configurations prédéfinies dans le constructeur pour le placement des navires d'ou le choix 
+    de \texttt{List<List<Coordinate>> configuration}
+    \item la méthode \texttt{placeShip()} choisit aléatoirement une configuration et se sert de \texttt{setCoordinates()} pour valider le placement
+    \item la méthode \texttt{coup()} effectue des tirs aléatoires en évitant les cases déjà jouées en mémorisant les cases déjà attaquées via un ensemble \texttt{alreadyShoot}
+\end{itemize}
+
+
+
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.1\textwidth]{players.png}
+    \caption{Diagramme de classes du package players}
+\end{figure}
+
+\subsection{Package util : implémentation du pattern Observer}
+Dans ce package on implémente le pattern \texttt{Observer} pour notifier les changements d'état du modèle
+a la vue.
+
+
+\subsubsection{Classes principales}
+
+\textbf{ModeleEcoutable} : C'est une interface qui permet de gérer les écouteurs grace aux méthodes suivante : 
+\begin{itemize}
+    \item \texttt{ajoutEcouteur(EcouteurModele e)} : Ajoute un écouteur à la liste.
+    \item \texttt{retraitEcouteur(EcouteurModele e)} : Supprime un écouteur. \newline
+\end{itemize}
+
+\textbf{EcouteurModele} : C'est une interface qui contient une seul méthode \texttt{modeleMisAjour(Object source)} appelée lorsque le modèle notifie un changement. \newline
+
+\textbf{AbstractModeleEcoutable} : C'est une classe abstraite qui implémente \texttt{ModeleEcoutable} et permet de  gèrer une liste d'écouteurs. elle a une methode \texttt{fireChange()} qui avertit tous les écouteurs quand le modèle change en appelant \texttt{modeleMisAjour(this)}. 
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.1\textwidth]{observer.png}
+    \caption{Diagramme de classes du package util}
+\end{figure}
+
+\subsection{Package game}
+
+     \textbf{GameModel} :  La classe \texttt{GameModel} est le modèle principal du jeu. Elle hérite de \texttt{AbstractModeleEcoutable} et permet de :
+    \begin{itemize}
+        \item Initialiser les joueurs, l'état du jeu et les écouteurs.
+        \item Vérifier si la partie est terminée et notifier la vue.
+        \item Retourner le gagnant et notifier la vue.
+        \item Alterner le joueur courant entre l'humain et le bot.
+        \item Mettre fin à la partie et notifier la vue. \newline \newline
+    \end{itemize}
+    
+     \textbf{Launcher} :  La classe \texttt{Launcher} initialise les deux joueurs (humain et bot), leurs grilles respectives et crée une instance de \texttt{GameModel}.  
+    \begin{itemize}
+        \item L'humain place ses 5 navires manuellement.
+        \item Utilisation d'un \texttt{HashSet<Coordinate>} pour éviter les chevauchements de navires.
+        \item L'ordinateur place ses navires automatiquement.
+        \item Le jeu se déroule en tours alternés,
+    \end{itemize}
+
+\newpage
+\section{Aspects algorithmiques du jeu}
+\subsection{Bateaux touchés}
+Comme mentionné dans le sujet, pour éviter d'avoir une complexité trop importante en parcourant chaque bateau pour savoir s'il est impacté après chaque coup, nous avons opté pour une autre approche :\newline
+la grille est constituée de cellules. Ainsi après un tir nous pouvons consulter si la cellule cible est ou non occupée grâce à la méthode \texttt{getIsOccuped}.
+Si la cellule est occupée on peut directement consulter le bateau qui l'occupe à l'aide de la méthode \texttt{getHasShip} pour le prévenir qu'il a été touché
+(en décrémentant sa taille, si elle atteint 0 le bateau est coulé).
+
+\subsection{Choix du coup (Bot)}
+Pour éviter que la partie ne dure trop longtemps avec un bot qui a la possibilité de tirer plusieurs fois au même endroit, nous avons restreint l'aléa.
+Pour cela, nous avons stocké les coordonnées déjà ciblées dans un ensemble \texttt{alreadyShoot}. À chaque fois qu'il tire il sélectionne une coordonnée aléatoire et vérifie avant de tirer si elle est présente dans l'ensemble. Si c'est le cas il sélectionne une nouvelle coordonnée aléatoirement.
+
+\section{Implémentation de l'interface graphique}
+\subsection{La classe ViewBattle}
+La classe \texttt{ViewBattle} est une vue graphique qui affiche l'état du jeu de bataille navale. Elle implémente l'interface \texttt{EcouteurModele} pour se mettre à jour lorsque le modèle change. Elle permet d'afficher les deux grilles, celle de l'humain et celle du bot. Elle permet aussi de visualiser les coups touchés (en rouge) et les coups ratés (en vert). On peut aussi voir leurs navires respectifs en dessinant des ovales. Ces méthodes principales sont :\newline
+
+\begin{enumerate}
+\item \textbf{Constructeur} qui a une référence sur le modèle et s'abonne aux notifications du modèle pour se mettre à jour quand le jeu change.
+
+    \item \textbf{paintComponent} : cette méthode permet de dessiner les éléments graphiques de la vue, les lettres (A-J) autour des colonnes et des chiffres autour des lignes et elle dessine aussi les grilles via \texttt{drawGrid()} et les navires via \texttt{drawOval()}
+
+\item \textbf{drawGrid} : cette méthode permet de dessiner une grille, elle prend 4 paramètres, \texttt{offsetX} et \texttt{offsetY} représentent la position de la grille et \texttt{isHuman} pour dire si c'est la grille de l'humain qu'on dessine ou pas. 
+
+\item \textbf{drawOval} : cette méthode permet de dessiner les navires sous forme d'ovales, pour l'humain on dessine les navires dès que la partie commence, pour le bot on les dessine uniquement une fois ces navires sont coulés.
+    
+\end{enumerate}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1.1\textwidth]{view.png}
+    \caption{Diagramme de classes du package vue}
+\end{figure}
+
+\subsection{La classe Gui }
+La classe \texttt{Gui} est la fenêtre principale de l'interface graphique du jeu Bataille Navale. Ces méthodes principales sont :
+
+\begin{enumerate}
+    \item \textbf{Constructeur} : qui a une référence sur le modèle et la vue \texttt{ViewBattle} pour écouter les changements du modèle , il permet d'initialiser la fenêtre, les composants graphiques, et calcule les décalages pour le positionnement des grilles.
+    \item \textbf{giveMeCoord} : cette méthode récupère le contenu des JTextField, vérifie la validité des coordonnées et place les bateaux de l'humain. Le compteur \texttt{shipCount} (initialisé à 0) s'incrémente à chaque placement valide jusqu'à atteindre 5 navires. Un \texttt{HashSet<Coordinate>} stocke les coordonnées occupées pour éviter les chevauchements. Cette opération est répétée cinq fois. Une fois les cinq navires placés, le bot place automatiquement ses bateaux grâce à sa méthode placeShip. On vérifie si c'est le tour de l'humain, on détecte le clic, on vérifie la validité des coordonnées reçues à partir du clic, on tire sur la grille, puis on passe le tour au bot. Ce processus se répète jusqu'à ce qu'une flotte soit coulée, et le gagnant est alors annoncé.
+
+    \item \textbf{botTurn} : cette méthode permet de gèrer le tir automatique du bot, elle vérifie les conditions de victoire, et alterne les tours.
+    
+\end{enumerate}
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{gui.png}
+    \caption{Diagramme de classes du package gui}
+\end{figure}
+
+\section{Amélioration de l'Algorithme du Bot}
+Nous sommes allé plus loin dans la manière dont le bot choisit ses coup. En effet apres des recherche, nous avons trouvé un algorithme crée par \texttt{Nick Berry} qui garantit une victoire de la partie en moyenne \texttt{66 coups}. Cette algorithme fonctionne en se basant sur 2 modes : la chasse et l'acharnement
+
+\begin{itemize}
+    \item \texttt{la chasse} : cette logique consiste à choisir des coups de manière aléatoire jusqu'à toucher une cible.
+    \item \texttt{l'acharnement} : une fois une cible touché , on tire sur ces cellules voisine jusqu'à couler le navire et repasser en mode chasse.
+\end{itemize}
+
+
+\section{Configuration du Build avec Ant}
+Pour automatiser la compilation et l'exécution du projet, nous avons utilisé un fichier build.xml, cette configuration permet de :
+
+\begin{enumerate}
+    \item \texttt{Compiler} l'ensemble des sources Java avec \texttt{ant compile}.
+    \item \texttt{Exécuter} et lancer la classe principale \texttt{Gui} avec \texttt{ant run}. 
+\end{enumerate}
+
+\section{Difficultés Rencontrées}
+\subsection{Calculs Graphiques}
+L'affichage de la grille et les navires a nécessité des calculs précis pour bien positionner ces éléments.
+
+\subsection{Précision des Clics}
+La détection des tirs requiert de cliquer précisément au centre des cases, sinon on risque de cibler la mauvaise case.
+
+
+
+
+
+
+    
+%\end{itemize}
+
+
+
+
+\end{document}
