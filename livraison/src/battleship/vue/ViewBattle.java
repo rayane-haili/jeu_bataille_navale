@@ -1,5 +1,7 @@
 
 package battleship.vue;
+
+import battleship.modele.game.*;
 import battleship.modele.grid.*;
 import battleship.modele.player.*;
 import battleship.modele.util.*;

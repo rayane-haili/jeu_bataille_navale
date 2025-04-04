@@ -1,5 +1,6 @@
-package battleship.modele.grid;
+package battleship.modele.game;
 
+import battleship.modele.grid.*;
 import battleship.modele.util.*;
 import battleship.modele.player.*;
 import java.util.List;
