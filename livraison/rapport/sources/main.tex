@@ -46,7 +46,7 @@ Ce rapport vise à décrire la conception et l’implémentation de notre jeu, e
 Pour assurer une bonne organisation du code et respecter \textbf{l'architecture MVC}, nous avons séparé les différentes fonctionnalités du jeu en plusieurs packages. 
 
 \section{Package modèle}
-Le package \textbf{modèle} regroupe l'ensemble de la logique métier du jeu Bataille Navale, ce qui signifie que le jeu pourra être testé sans avoir besoin d'une interface graphique. Ce package est réparti en \textbf{4} sous-packages :
+Le package \textbf{modèle} regroupe l'ensemble de la logique métier du jeu Bataille Navale, ce qui signifie que le jeu pourra être testé sans avoir besoin d'une interface graphique. Ce package est réparti en \textbf{5} sous-packages :
 
 \subsection{Package grid : Gestion de la grille et des navires}
 Ce package regroupe toutes les classes liées à la grille du jeu et à la gestion des navires, constituant ainsi le cœur du modèle.
@@ -292,6 +292,26 @@ L'affichage de la grille et les navires a nécessité des calculs précis pour b
 \subsection{Précision des Clics}
 La détection des tirs requiert de cliquer précisément au centre des cases, sinon on risque de cibler la mauvaise case.
 
+
+\section{Mode d'emploi du jeu}
+Le jeu Bataille Navale commence par la phase de placement des navires pour l'humain. Le joueur doit entrer les coordonnées de la tête du navire ainsi que celles de la direction de ce dernier à l'aide de champs de texte \texttt{JTextField} situés sur l'interface graphique. À chaque étape du placement, un message est affiché pour indiquer combien de navires ont déjà été placés.
+\subsection{Placement des navires}
+Lors du placement d'un navire, le joueur doit saisir :
+\begin{itemize}
+    \item Les coordonnées de la tête du navire sous forme de ligne et colonne sur la grille.
+    \item La direction du navire, soit horizontale, soit verticale, en spécifiant une deuxième coordonnée de ligne et de colonne.
+\end{itemize}
+Le programme vérifie ensuite si le placement est valide en s'assurant que les coordonnées sont dans les limites de la grille et que le navire ne chevauche pas un autre navire. Si le placement est valide, le navire est ajouté à la grille et le compteur de navires placés est incrémenté.
+\subsection{Affichage de l'état du placement}
+Après chaque placement de navire, un message est affiché pour informer le joueur du nombre de navires qu'il a placés. Ce message se met à jour à chaque nouvelle action. Lorsque les 5 navires sont placés, un message final apparaît pour indiquer que la phase de placement est terminée et que le joueur peut commencer à jouer.
+\subsection{Début du jeu}
+Une fois les 5 navires de l'humain placés, le joueur doit tirer sur la grille de l'ordinateur pour démarrer la partie. Le tir est effectué en cliquant sur une case de la grille du bot. Le jeu commence alors avec des tours alternés entre l'humain et l'ordinateur, où chaque joueur tire sur la grille de l'adversaire jusqu'à ce qu'un des joueurs coule tous les navires de l'autre.
+Ainsi, le jeu se déroule en deux phases principales :
+\begin{enumerate}
+    \item \textbf{Placement des navires} : chaque joueur place ses navires sur sa grille.
+    \item \textbf{Phase de tir} : les joueurs s'affrontent en tirant sur la grille de l'adversaire.
+\end{enumerate}
+Le but du jeu est de couler tous les navires de l'adversaire avant qu'il ne fasse de même.
 
 
 
